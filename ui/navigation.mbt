@@ -18,7 +18,7 @@ pub fn Menu::modal_step(self : Menu, step : Int32) -> Unit {
   let current = active()
   let mut target = if step > 0 { 0 } else { list.length() - 1 }
   for i, item in list {
-    if physical_equal(item, current) {
+    if item.same(current) {
       target = wrap(i + step, list.length())
       break
     }

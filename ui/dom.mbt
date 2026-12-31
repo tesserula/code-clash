@@ -178,3 +178,8 @@ fn Element::pressed(self : Element, on : Bool) -> Unit {
 fn Element::on_click(self : Element, f : () -> Unit) -> Unit {
   self.on("click", _ => f())
 }
+
+///|
+/// DOM handles are host references. Wasm GC ref.eq cannot compare externrefs.
+extern "js" fn Element::same(self : Element, other : Element) -> Bool =
+  #| (a, b) => a === b

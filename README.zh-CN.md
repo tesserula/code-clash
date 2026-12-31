@@ -129,6 +129,21 @@
 
 默认导出中文预览。在生成预览或运行对战统计前设置环境变量 `GAME_LANG=en` 可改用英语，例如 `GAME_LANG=en npm run poster`，英文预览保存在 `preview/en/`。
 
+### Wasm GC 实验版
+
+执行 `npm run build:wasm`，双击 `_build/wasm/index.html` 就能离线玩。发布模式编译出的 `_build/wasm/game.wasm`、浏览器绑定和素材均已内嵌。浏览器需支持 Wasm GC 和 [JS 字符串内建函数](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html)。默认离线版和 GitHub Pages 仍使用 JavaScript 后端。
+
+MoonBit 打包器在临时目录中把现有浏览器绑定拆成带类型的导入声明和宿主函数，再执行 `moon build game/client --target wasm-gc --release`。两种后端共用同一份接口定义，每个绑定按 moonfmt 的格式独立成块。录制工具不进入 Wasm 玩家版。
+
+| 命令 | 测试内容 |
+| --- | --- |
+| `npm run test:wasm` | 编译 Wasm GC 版，用该后端测试战斗引擎，并在已安装的浏览器中验证离线游戏。 |
+| `npm run bench:engine` | 在同一个 Node/V8 进程中对比两种发布版本。每轮校验 1,728 局固定种子的对战结果。 |
+| `npm run bench:frames -- 6` | 编译两个版本，交替在 Chrome 中各打开 6 个新页面。关闭音频，每页回放 660 帧预热，再测量 660 帧。 |
+| `FRAMEBENCH_LIVE=1 npm run bench:frames -- 2` | 另做实时回放，记录浏览器动画帧回调的间隔。 |
+
+采样与截图保存在 `.cache/framebench/`。每帧计时包含战斗模拟和 Canvas 绘制命令，截止于回调返回，不包含 GPU 最终呈现。首屏耗时统计到首次绘制回调返回。
+
 ## 发布到 GitHub Pages
 
 每次推送到 `main`，[发布工作流](.github/workflows/pages.yml) 会配置 MoonBit、安装锁定版本的 npm 依赖、执行测试、构建并部署 `dist/`。只发布游戏页面、字体和音频。复制项目自行部署时，在仓库的 **Settings → Pages** 中将发布来源设为 **GitHub Actions**。可用 `PAGES_URL=https://tesserula.github.io/code-clash/ npm run test:pages` 验证公开网站。修改代码后，提交前先运行 `npm run verify`，同步更新单文件离线版。

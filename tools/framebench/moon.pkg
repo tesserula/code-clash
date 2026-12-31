@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/json",
+  "tesserula/code_clash/qa/driver",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/js_async",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}
+
+pkgtype(kind: "executable")

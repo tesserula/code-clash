@@ -1,16 +1,19 @@
 ///|
-/// Run after compiling the game with the MoonBit JS backend and minifying it.
-/// The ZIP command operates on the existing offline build.
+/// JS builds use the minified bundle. The Wasm command compiles the player
+/// itself. Both benchmark artifacts stay outside the release directories.
 fn main {
   match @env.args().get(2) {
     Some("offline") => build("index.html", pages=false, studio=false)
     Some("pages") => build("dist/index.html", pages=true, studio=false)
     Some("studio") => build("_build/studio.html", pages=false, studio=true)
     Some("dev") => build("_build/dev.html", pages=false, studio=false)
+    Some("wasm") => compile_wasm()
+    Some("baseline") =>
+      build(wasm_dir + "/baseline.html", pages=false, studio=false)
     Some("bundle") => bundle()
     _ => {
       println(
-        "moon run tools/pack --target js --release -- offline|pages|studio|dev|bundle",
+        "moon run tools/pack --target js --release -- offline|pages|studio|dev|wasm|baseline|bundle",
       )
       @env.exit(2)
     }
@@ -55,8 +58,15 @@ fn font(lang : String, pages~ : Bool) -> String {
 }
 
 ///|
-fn build(output : String, pages~ : Bool, studio~ : Bool) -> Unit {
-  let program = if output == "_build/dev.html" {
+fn build(
+  output : String,
+  pages~ : Bool,
+  studio~ : Bool,
+  wasm_tag~ : String = "",
+) -> Unit {
+  let program = if wasm_tag != "" {
+    wasm_dir + "/host.js"
+  } else if output == "_build/dev.html" {
     "_build/js/release/build/game/client/client.js"
   } else if studio {
     "_build/studio.min.js"
@@ -84,6 +94,9 @@ fn build(output : String, pages~ : Bool, studio~ : Bool) -> Unit {
   for key in sounds {
     let url = asset("assets/\{key}.mp3", "\{key}.mp3", "audio/mpeg", pages~)
     head.push("<meta id=\"audio-\{key}\" content=\"\{url}\">")
+  }
+  if wasm_tag != "" {
+    head.push(wasm_tag)
   }
   head.push("<!--\n\{license}\n-->\n</head>")
   let html = template

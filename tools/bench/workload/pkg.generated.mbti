@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/tools/bench/workload"
+
+// Values
+pub fn result(Int32) -> Int32
+
+pub fn simulate() -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

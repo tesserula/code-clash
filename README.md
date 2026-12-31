@@ -127,6 +127,21 @@ For development, install the [MoonBit toolchain](https://www.moonbitlang.com/dow
 
 Preview tools and CPU statistics default to Chinese. Set `GAME_LANG=en` to use English, for example `GAME_LANG=en npm run poster`. English previews go in `preview/en/`.
 
+### Wasm GC experiment
+
+`npm run build:wasm` creates a playable offline page at `_build/wasm/index.html` and a release binary at `_build/wasm/game.wasm`. The page embeds the binary, browser bindings and assets. Use a browser with Wasm GC and [JS string builtins](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html). The default offline page and Pages workflow still use the JavaScript backend.
+
+The MoonBit packager splits the existing browser bindings into typed imports and their host implementations in a temporary build tree. It runs `moon build game/client --target wasm-gc --release` there. Keeping the bindings in moonfmt blocks lets both builds share one API. The recording tools stay outside the Wasm player.
+
+| Command | Measurement |
+| --- | --- |
+| `npm run test:wasm` | Build Wasm GC, test the engine and exercise the offline player in the installed browsers. |
+| `npm run bench:engine` | Compare release engines in one Node/V8 process. Each pass checks the same 1,728 seeded rounds. |
+| `npm run bench:frames -- 6` | Build both players and alternate six fresh Chrome pages per backend. Each page replays 660 warm-up frames and 660 measured frames with audio off. |
+| `FRAMEBENCH_LIVE=1 npm run bench:frames -- 2` | Also measure browser animation frame intervals during a separate real-time replay. |
+
+Measurements and screenshots go to `.cache/framebench/`. The frame timer includes simulation and Canvas commands. It ends before GPU presentation. First-screen timing ends when the initial drawing callback returns.
+
 ## GitHub Pages
 
 Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml), which sets up MoonBit, installs locked npm dependencies, runs tests and publishes the contents of `dist/`. The site contains just the game page, fonts and audio. For a fork, select **GitHub Actions** under **Settings → Pages**. Run `PAGES_URL=https://tesserula.github.io/code-clash/ npm run test:pages` to check the live game. Run `npm run verify` before committing changes to keep the standalone file up to date.
