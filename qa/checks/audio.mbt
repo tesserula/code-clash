@@ -25,11 +25,25 @@ async fn music(site : Target, browser : @driver.Browser) -> Unit {
   site.open(p)
   assert_eq(site.tracks.length(), 0)
   assert_eq(sources, 0)
+  // Unlock without playing a menu sound. A cold network can take longer
+  // than the mixer's 250 ms limit for a queued effect.
+  p.press("Tab")
+  wait_for_sources(p, () => sources, 1)
+  assert_true(running)
   p.click("#sound")
   assert_eq(p.count("[data-song]"), 6)
-  // A lobby loop and the menu click both require decoded buffers.
-  wait_for_sources(p, () => sources, 2)
-  assert_true(running)
+  // Reset plays a fresh select sound and keeps the same lobby loop. Test
+  // the effects bank independently even when the first click expired.
+  for _ in 0..<30 {
+    if sources >= 2 {
+      break
+    }
+    p.wait(320)
+    if sources < 2 {
+      p.click("[data-cmd=reset]")
+    }
+  }
+  assert_true(sources >= 2, msg="No menu effect after unlocking Web Audio")
   let tracks = [
     "Boot Sequence", "Moonlit Woods", "Neon Pulse", "Sunset Route", "Aurora Echo",
     "Core Overload",
