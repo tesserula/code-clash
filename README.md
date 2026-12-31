@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://tesserula.github.io/code-clash/?lang=en"><img width="78" src="preview/en/play.png" alt="Play now"></a>&nbsp;
   <a href="README.zh-CN.md"><img width="78" src="preview/en/language.png" alt="简体中文说明"></a>&nbsp;
-  <a href="https://github.com/tesserula/code-clash#start-of-content" title="Go to the Star button at the top of this repository"><img width="78" src="preview/en/star.png" alt="Star Code Clash on GitHub"></a>
+  <a href="https://github.com/tesserula/code-clash#top" title="Go to the Star button at the top of this repository"><img width="78" src="preview/en/star.png" alt="Star Code Clash on GitHub"></a>
 </p>
 
 <p align="center">
@@ -227,6 +227,6 @@ The pixel art is drawn on Canvas. Sound generated the music and effects for this
 ---
 
 <p align="center">
-  <a href="https://github.com/tesserula/code-clash#start-of-content"><strong>★ Star Code Clash</strong></a> for the next time someone says “rewrite it in Rust.”<br>
+  <a href="https://github.com/tesserula/code-clash#top"><strong>★ Star Code Clash</strong></a> for the next time someone says “rewrite it in Rust.”<br>
   <a href="https://tesserula.github.io/code-clash/?lang=en">Challenge them to a match</a>
 </p>

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://tesserula.github.io/code-clash/?lang=zh"><img width="78" src="preview/play.png" alt="在线开玩"></a>&nbsp;
   <a href="README.md"><img width="78" src="preview/language.png" alt="English README"></a>&nbsp;
-  <a href="https://github.com/tesserula/code-clash#start-of-content" title="回到仓库顶部，点 Star 收藏"><img width="78" src="preview/star.png" alt="给代码擂台点个 Star"></a>
+  <a href="https://github.com/tesserula/code-clash#top" title="回到仓库顶部，点 Star 收藏"><img width="78" src="preview/star.png" alt="给代码擂台点个 Star"></a>
 </p>
 
 <p align="center">
@@ -227,5 +227,5 @@ MoonBit 打包器在临时目录中把现有浏览器绑定拆成带类型的导
 ---
 
 <p align="center">
-  <a href="https://github.com/tesserula/code-clash#start-of-content"><strong>★ 点个 Star 收藏</strong></a>，下次有人说「用 Rust 重写」，就请对方<a href="https://tesserula.github.io/code-clash/?lang=zh"><strong>上擂台</strong></a>。
+  <a href="https://github.com/tesserula/code-clash#top"><strong>★ 点个 Star 收藏</strong></a>，下次有人说「用 Rust 重写」，就请对方<a href="https://tesserula.github.io/code-clash/?lang=zh"><strong>上擂台</strong></a>。
 </p>
