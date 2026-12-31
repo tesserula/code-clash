@@ -2,7 +2,7 @@ import { box, letters, seeded, spark } from './pixels.js'
 import { disk, polygon } from './effects.js'
 import { haze, deck } from './depth.js'
 
-export const stageNames = ['月牙森林', '霓虹终端', '日落港湾', '极光雪原', '熔岩核心']
+export const stageNames = ['forest', 'neon', 'pier', 'ice', 'magma']
 const rnd = Math.round,
   floor = Math.floor,
   cos = Math.cos,

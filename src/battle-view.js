@@ -1,4 +1,5 @@
-import { letters, box, surface, textWidth, floodOutline } from './pixels.js'
+import { t as tr, language } from './i18n.js'
+import { letters, box, surface, textWidth, floodOutline, hanSprite } from './pixels.js'
 import { Landscape, shadow } from './landscape.js'
 import { animation } from './combat.js'
 import { drawFighter, portrait } from './fighters.js'
@@ -13,30 +14,28 @@ const round = Math.round,
   max = Math.max,
   min = Math.min
 const texts = new Map()
+// A player may enter a fight before the web font finishes loading.
+if (typeof document !== 'undefined') document.fonts?.addEventListener('loadingdone', () => texts.clear())
 function heading(c, text, x, y, size, color, outline = 1, lean = 0.12) {
   const key = [text, size, color, outline, lean].join()
   if (!texts.has(key)) {
-    const art = surface((textWidth(text) + 4) * size + 4, 11 * size + 4),
-      g = art.getContext('2d')
-    letters(
-      g,
-      text,
-      art.width / 2,
-      1 + size,
-      size,
-      (j) =>
-        j < 1
-          ? '#ffffe5'
-          : j >= 5
-            ? color === yellow
-              ? '#ff961c'
-              : color === acid
-                ? '#80e122'
-                : '#d0ffd4'
-            : color,
-      'center',
-      lean,
-    )
+    const shade = color === yellow ? '#ff961c' : color === acid ? '#80e122' : '#d0ffd4'
+    let art
+    if (/\p{Script=Han}/u.test(text)) {
+      art = hanSprite(text, max(1, round(size * 0.65)), color, size > 1 ? shade : color, lean)
+    } else {
+      art = surface((textWidth(text) + 4) * size + 4, 11 * size + 4)
+      letters(
+        art.getContext('2d'),
+        text,
+        art.width / 2,
+        1 + size,
+        size,
+        (j) => (j < 1 ? '#ffffe5' : j >= 5 ? shade : color),
+        'center',
+        lean,
+      )
+    }
     const under = floodOutline(art, outline, ink)
     const out = surface(art.width, art.height)
     const f = out.getContext('2d')
@@ -146,8 +145,10 @@ function playerHud(c, p, w, t, match) {
   if (p.combo > 1 && p.comboTime > 0) {
     const xx = at(51)
     const z = p.comboTime > 34 ? 3 : 2
-    heading(c, p.combo + ' HIT', xx, 69, z, yellow, 1, 0.12)
-    letters(c, p.comboDamage + ' DMG', xx, 79, 1, white, 'center')
+    heading(c, tr('hits', { n: p.combo }), xx, 69, z, yellow, 1, 0.12)
+    const score = tr('points', { n: p.comboDamage })
+    if (language === 'zh') heading(c, score, xx, 87, 1, white, 1, 0)
+    else letters(c, score, xx, 79, 1, white, 'center')
   }
 }
 export function paintHUD(c, m, t, V) {
@@ -172,12 +173,15 @@ export function paintHUD(c, m, t, V) {
     }
   }
   const txt = m.practice
-    ? 'TRAINING'
+    ? tr('trainingHud')
     : m.mode === 'arcade'
-      ? 'STAGE ' + (m.stageNumber || 1)
-      : 'ROUND ' + m.round
-  letters(c, txt, mid, 42, 1, ink, 'center')
-  letters(c, txt, mid, 41, 1, yellow, 'center')
+      ? tr('stageHud', { n: m.stageNumber || 1 })
+      : tr('round', { n: m.round })
+  if (language === 'zh') heading(c, txt, mid, 46, 1, yellow, 1, 0)
+  else {
+    letters(c, txt, mid, 42, 1, ink, 'center')
+    letters(c, txt, mid, 41, 1, yellow, 'center')
+  }
   c.restore()
 }
 
@@ -189,15 +193,22 @@ function notices(c, m, v, time) {
     const opening = m.countdown > 33 && !m.practice
     const x = round(mid + (opening ? -1 : 1) * max(0, opening ? m.countdown - 87 : m.countdown - 27) * 7)
     if (opening) {
-      heading(c, 'ROUND ' + m.round, x, y, 5, white, 3)
-      if (m.mode === 'arcade') heading(c, 'STAGE ' + m.stageNumber + ' / 5', mid, y + 34, 2, acid)
-    } else heading(c, m.practice ? 'READY' : 'FIGHT!', x, y, 7, acid, 3)
+      heading(c, tr('round', { n: m.round }), x, y, 5, white, 3)
+      if (m.mode === 'arcade') heading(c, tr('stageNumber', { n: m.stageNumber }), mid, y + 34, 2, acid)
+    } else heading(c, tr(m.practice ? 'ready' : 'go'), x, y, 7, acid, 3)
   } else if (m.phase === 'ko' && m.end > 5) {
-    const word = m.winner === -1 ? 'DRAW' : m.reason === 'ko' ? 'K.O.' : 'TIME UP'
+    const word = m.winner === -1 ? tr('draw') : m.reason === 'ko' ? 'K.O.' : tr('timeout')
     heading(c, word, mid, y, min(7, 4 + Math.floor(m.end * 0.5)), yellow, 4, 0.18)
     if (m.end >= 43 && m.winner >= 0) {
       const perfect = m.players[m.winner].hp === m.players[m.winner].max
-      heading(c, perfect ? 'PERFECT!' : m.players[m.winner].ref.name + ' WINS', mid, y + 39, 2, white)
+      heading(
+        c,
+        perfect ? tr('perfect') : tr('winner', { name: m.players[m.winner].ref.name }),
+        mid,
+        y + 39,
+        2,
+        white,
+      )
     }
   }
 }
@@ -241,44 +252,35 @@ export class BattleView {
     ctx.imageSmoothingEnabled = false
     this.hints(match)
   }
+  localize(match) {
+    this.hints(match)
+    for (const [side, n] of [...this.banner.children].entries()) {
+      if (n.dataset.kind) n.textContent = match.players[side].ref[n.dataset.kind]
+    }
+  }
   hints(match) {
     const hints = $('battle-hints')
-    const p2 = match.mode === 'versus'
-    const left = match.players[0],
-      right = match.players[1]
-    hints.innerHTML =
-      '<div class="keyline">' +
-      [
-        [['A', 'D'], '移动'],
-        [['W'], '跳跃'],
-        [['S'], '防御'],
-        [['J'], '轻击'],
-        [['K'], '重击'],
-        [['L'], left.ref.move],
-        [['I'], '必杀'],
-      ]
-        .map(([k, text]) => '<span>' + keys(k) + '<em>' + text + '</em></span>')
-        .join('') +
-      '</div>'
-    if (p2)
-      hints.innerHTML +=
-        '<div class="keyline">' +
-        [
-          [['←', '→'], '移动'],
-          [['↑'], '跳跃'],
-          [['↓'], '防御'],
-          [['1'], '轻击'],
-          [['2'], '重击'],
-          [['3'], right.ref.move],
-          [['4'], '必杀'],
-        ]
-          .map(([k, text]) => '<span>' + keys(k) + '<em>' + text + '</em></span>')
-          .join('') +
-        '</div>'
+    const bindings = [
+      [['A', 'D'], ['W'], ['S'], ['J'], ['K'], ['L'], ['I']],
+      [['←', '→'], ['↑'], ['↓'], ['1'], ['2'], ['3'], ['4']],
+    ]
+    hints.innerHTML = match.players
+      .slice(0, match.mode === 'versus' ? 2 : 1)
+      .map((p, i) => {
+        const labels = [tr('move'), tr('jump'), tr('guard'), tr('light'), tr('heavy'), p.ref.move, tr('ex')]
+        return (
+          '<div class="keyline">' +
+          labels
+            .map((text, j) => '<span>' + keys(bindings[i][j]) + '<em>' + text + '</em></span>')
+            .join('') +
+          '</div>'
+        )
+      })
+      .join('')
     if (match.practice) {
       const b = document.createElement('button')
       b.id = 'dummy'
-      b.innerHTML = '陪练 · ' + ['静止', '防御', '对打'][match.dummy] + '  [T]'
+      b.innerHTML = tr('dummy') + ' · ' + tr(['still', 'guard', 'spar'][match.dummy]) + '  [T]'
       b.onclick = () => this.game.dummy()
       hints.append(b)
     }
@@ -311,17 +313,16 @@ export class BattleView {
     }
     if (e.type === 'cast' || e.type === 'super') {
       const n = this.banner.children[e.side]
-      n.textContent = e.ex || e.type === 'super' ? p.ref.superName : p.ref.move
+      n.dataset.kind = e.ex || e.type === 'super' ? 'superName' : 'move'
+      n.textContent = p.ref[n.dataset.kind]
       n.style.setProperty('--tint', e.ex || e.type === 'super' ? yellow : playerColors[e.side])
       n.className = 'call'
       this.calls[e.side] = e.type === 'super' ? 76 : 52
     }
     if (e.type === 'low' || e.type === 'locked' || e.type === 'parry' || e.type === 'break' || e.armor) {
-      const text = e.armor
-        ? 'ARMOR'
-        : { low: 'NEED EX', locked: 'WAIT ' + e.seconds + 's', parry: 'PARRY!', break: 'BREAK!' }[e.type]
-      if (!this.alerts.some((f) => f.side === e.side && f.text === text))
-        this.alerts.push({ side: e.side, text, life: 40 })
+      const type = e.armor ? 'armor' : e.type
+      if (!this.alerts.some((f) => f.side === e.side && f.type === type && f.seconds === e.seconds))
+        this.alerts.push({ side: e.side, type, seconds: e.seconds, life: 40 })
     }
   }
   advance(m) {
@@ -417,11 +418,11 @@ export class BattleView {
       c.globalAlpha = min(1, item.life / 12)
       heading(
         c,
-        item.text,
+        tr(item.type, { n: item.seconds }),
         p.x,
         -p.y - 91 + item.life * 0.2,
         1,
-        item.text === 'PARRY!' ? aqua : yellow,
+        item.type === 'parry' ? aqua : yellow,
         1,
         0,
       )

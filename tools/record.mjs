@@ -13,7 +13,8 @@ const width = 1280,
   fps = 60,
   ticks = 2760
 const seconds = ticks / 60
-const out = 'preview',
+const lang = process.env.GAME_LANG === 'en' ? 'en' : 'zh'
+const out = process.env.OUT || (lang === 'zh' ? 'preview' : 'preview/en'),
   tmp = process.env.RECORD_TMP || '.cache'
 for (const d of [out, tmp]) mkdirSync(d, { recursive: true })
 const html = await buildGame(true)
@@ -22,41 +23,43 @@ const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }),
 })
 const soundOnly = !!process.env.AUDIO_ONLY
-const video = soundOnly
-  ? null
-  : spawn(
-      'ffmpeg',
-      [
-        '-hide_banner',
-        '-loglevel',
-        'error',
-        '-y',
-        '-f',
-        'image2pipe',
-        '-vcodec',
-        'png',
-        '-framerate',
-        String(fps),
-        '-i',
-        '-',
-        '-c:v',
-        'libx264',
-        '-pix_fmt',
-        'yuv420p',
-        '-crf',
-        '17',
-        '-preset',
-        'fast',
-        '-tune',
-        'animation',
-        '-an',
-        tmp + '/demo.mp4',
-      ],
-      { stdio: ['pipe', 'inherit', 'inherit'] },
-    )
+const stills = process.argv.includes('--stills')
+const video =
+  soundOnly || stills
+    ? null
+    : spawn(
+        'ffmpeg',
+        [
+          '-hide_banner',
+          '-loglevel',
+          'error',
+          '-y',
+          '-f',
+          'image2pipe',
+          '-vcodec',
+          'png',
+          '-framerate',
+          String(fps),
+          '-i',
+          '-',
+          '-c:v',
+          'libx264',
+          '-pix_fmt',
+          'yuv420p',
+          '-crf',
+          '17',
+          '-preset',
+          'fast',
+          '-tune',
+          'animation',
+          '-an',
+          tmp + '/demo.mp4',
+        ],
+        { stdio: ['pipe', 'inherit', 'inherit'] },
+      )
 const finished = video ? once(video, 'exit') : null
 try {
-  const p = await browser.newPage({ viewport: { width, height } })
+  const p = await browser.newPage({ locale: lang, viewport: { width, height } })
   p.on('pageerror', (e) => console.error(e))
   await p.route('http://localhost/', (r) => r.fulfill({ contentType: 'text/html', body: html }))
   await p.addInitScript(() => (window.requestAnimationFrame = () => 0))
@@ -145,7 +148,21 @@ try {
     }
     g.draw(g.last)
   }, sequences)
-  if (soundOnly)
+  const frames = { 18: 'title', 121: 'fighters', 196: 'skill', 604: 'duel' }
+  if (stills) {
+    let next = 0
+    for (const [frame, name] of Object.entries(frames)) {
+      await p.evaluate(
+        (count) => {
+          for (let i = 0; i < count; i++) takeFrame()
+        },
+        Number(frame) + 1 - next,
+      )
+      next = Number(frame) + 1
+      await p.screenshot({ path: out + '/' + name + '.png' })
+    }
+    console.log('Rendered four screenshots to ' + out)
+  } else if (soundOnly)
     await p.evaluate((n) => {
       for (let i = 0; i < n; i++) takeFrame()
     }, ticks)
@@ -154,20 +171,19 @@ try {
       await p.evaluate(() => takeFrame())
       const img = await p.screenshot({ type: 'png' })
       if (!video.stdin.write(img)) await once(video.stdin, 'drain')
-      if (n === 18) writeFileSync(out + '/title.png', img)
-      if (n === 121) writeFileSync(out + '/fighters.png', img)
-      if (n === 604) writeFileSync(out + '/duel.png', img)
-      if (n === 196) writeFileSync(out + '/skill.png', img)
+      if (frames[n]) writeFileSync(out + '/' + frames[n] + '.png', img)
       if (n >= 598 && n <= 610) writeFileSync(tmp + '/strike' + n + '.png', img)
       if (n % 300 === 0) console.log('Rendered ' + n / 60 + 's')
     }
-  const bytes = Buffer.from(await p.evaluate(replayAudio, seconds), 'base64')
-  assert.equal(bytes.length, seconds * 48000 * 2 * 4)
-  writeFileSync(tmp + '/mix.f32', bytes)
-  const log = await p.evaluate(() => window.log)
-  console.log('KO and damage:', JSON.stringify(log.map((a) => [a[0], a[1], a[3] || 'fight'])))
-  assert.equal(log.at(-1)[3], 'ko')
-  assert.ok(log.every((r) => r[2].some((s) => s.damage > 0)))
+  if (!stills) {
+    const bytes = Buffer.from(await p.evaluate(replayAudio, seconds), 'base64')
+    assert.equal(bytes.length, seconds * 48000 * 2 * 4)
+    writeFileSync(tmp + '/mix.f32', bytes)
+    const log = await p.evaluate(() => window.log)
+    console.log('KO and damage:', JSON.stringify(log.map((a) => [a[0], a[1], a[3] || 'fight'])))
+    assert.equal(log.at(-1)[3], 'ko')
+    assert.ok(log.every((r) => r[2].some((s) => s.damage > 0)))
+  }
 } finally {
   video?.stdin.end()
   await browser.close()

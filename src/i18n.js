@@ -1,0 +1,211 @@
+// Keep paired UI strings together. Named slots allow different word order in each language.
+export const messages = {
+  title: ['Code Clash · 代码擂台', 'Code Clash'],
+  description: [
+    '代码擂台。24 位编程语言斗士，五座像素擂台，支持人机对战、本地双人、街机闯关和训练。',
+    'Pick one of 24 programming languages and battle the CPU or a friend across five pixel-art arenas.',
+  ],
+  arena: ['像素格斗场', 'Pixel fighting arena'],
+  subtitle: ['编程语言格斗场', 'PROGRAMMING LANGUAGE ARENA'],
+  modeLabel: ['对战模式', 'Game mode'],
+  modeHint: ['选择模式与场地 (V)', 'Choose mode and stage (V)'],
+  guide: ['图鉴', 'Guide'],
+  guideTitle: ['语言图鉴', 'Fighter Guide'],
+  guideHint: ['语言图鉴 (B)', 'Fighter guide (B)'],
+  help: ['操作说明', 'Controls'],
+  helpHint: ['操作说明与出招表 (H)', 'Controls and moves (H)'],
+  audio: ['音乐与音效', 'Music & Sound'],
+  audioHint: ['音乐与音效 (N)　静音 (M)', 'Music and sound (N) · Mute (M)'],
+  fullscreen: ['全屏', 'Fullscreen'],
+  exitFullscreen: ['退出全屏', 'Exit fullscreen'],
+  noFullscreen: ['当前窗口不支持全屏', 'Fullscreen unavailable in this window'],
+  language: ['切换到英语', 'Switch to Chinese'],
+  prevPage: ['上一页', 'Previous page'],
+  nextPage: ['下一页', 'Next page'],
+  page: ['第 {n} 页', 'Page {n}'],
+  pages: ['角色分页', 'Fighter pages'],
+  choose: ['选择语言', 'Choose a fighter'],
+  previous: ['{side} 上一个角色', 'Previous fighter for {side}'],
+  next: ['{side} 下一个角色', 'Next fighter for {side}'],
+  select: ['选择', 'Pick'],
+  selected: ['{side} 选择了 {name}', '{side} picked {name}'],
+  fight: ['对战', 'Battle'],
+  pause: ['暂停', 'Pause'],
+  battleStart: ['开始对战', 'Fight!'],
+  arcadeStart: ['开始闯关', 'Start Arcade'],
+  trainStart: ['开始训练', 'Train'],
+  close: ['关闭', 'Close'],
+
+  // Match settings
+  modes: ['选择模式', 'Game Mode'],
+  cpu: ['人机对战', 'VS CPU'],
+  versus: ['本地双人', 'Local VS'],
+  arcade: ['街机闯关', 'Arcade'],
+  training: ['训练模式', 'Training'],
+  cpuInfo: ['自由选择对手，三局两胜', 'Pick a rival. Best of three.'],
+  versusInfo: ['同一键盘或两只手柄对战', 'Share a keyboard or use two pads.'],
+  arcadeInfo: ['一名斗士，连过五关', 'One fighter. Five rivals.'],
+  trainingInfo: ['无限气力，练习招式与连段', 'Practice combos with unlimited EX.'],
+  difficulty: ['电脑难度', 'CPU level'],
+  easy: ['新手', 'Easy'],
+  normal: ['普通', 'Normal'],
+  hard: ['高手', 'Hard'],
+  tour: ['五座擂台依次挑战，每关一局定胜负。', 'Visit all five stages. One round per stage.'],
+  prevStage: ['上一场地', 'Previous stage'],
+  nextStage: ['下一场地', 'Next stage'],
+  stage: ['场地', 'Stage'],
+  forest: ['月牙森林', 'Crescent Forest'],
+  neon: ['霓虹终端', 'Neon Terminal'],
+  pier: ['日落港湾', 'Sunset Harbor'],
+  ice: ['极光雪原', 'Aurora Fields'],
+  magma: ['熔岩核心', 'Magma Core'],
+  confirm: ['确认选择', 'Confirm'],
+
+  // Controls and help
+  controls: ['操作与出招', 'Controls & Moves'],
+  action: ['动作', 'Action'],
+  move: ['移动', 'Move'],
+  moveBoth: ['左右移动', 'Move'],
+  left: ['向左', 'Left'],
+  right: ['向右', 'Right'],
+  jump: ['跳跃', 'Jump'],
+  guard: ['防御', 'Guard'],
+  light: ['轻击', 'Light'],
+  heavy: ['重击', 'Heavy'],
+  skill: ['专属技能', 'Special'],
+  super: ['必杀技', 'Super'],
+  ex: ['必杀', 'Super'],
+  picking: ['选人', 'Fighter select'],
+  pickingInfo: [
+    '点角色名切换我方和对手，再点头像选人。Q / E 翻页，R 随机对阵，B 打开图鉴。',
+    'Pick a side by name, then tap a portrait. Q / E turn pages, R shuffles fighters, B opens the guide.',
+  ],
+  combos: ['连段与防守', 'Combos & defense'],
+  combosInfo: [
+    '命中后按住轻击可打三连，也能接重击或技能。同方向连按两次冲刺。',
+    'Hold Light on hit for a three-hit combo, or follow with Heavy or Special. Double-tap a direction to dash.',
+  ],
+  defenseInfo: [
+    '受击前按下防御可弹反。持续格挡会消耗防御值。',
+    'Guard just before impact to parry. Repeated blocks drain your guard.',
+  ],
+  meter: ['能量', 'Meters'],
+  meterInfo: [
+    '蓝条充满可用技能。黄条满后按必杀键，1P 也可按空格。',
+    'A full blue bar unlocks your Special. Fill the yellow EX bar for a Super. 1P can also press Space.',
+  ],
+  shortcuts: [
+    'Esc 暂停　N 选曲　M 静音　F 全屏　H 帮助',
+    'Esc Pause · N Music · M Mute · F Fullscreen · H Help',
+  ],
+  gamepad: [
+    '手柄　A 轻击　B 重击　X 技能　Y 必杀　LB 防御',
+    'Pad · A Light · B Heavy · X Special · Y Super · LB Guard',
+  ],
+
+  // Pause and results
+  paused: ['已暂停', 'Paused'],
+  stageNumber: ['第 {n} / 5 关', 'Stage {n} / 5'],
+  round: ['第 {n} 回合', 'Round {n}'],
+  resume: ['继续对战', 'Resume'],
+  resetTraining: ['重置训练', 'Reset Training'],
+  retry: ['重新对战', 'Restart'],
+  menu: ['返回选人', 'Fighter Select'],
+  champion: ['闯关成功', 'Arcade Clear!'],
+  stageWin: ['本关胜利', 'Stage Clear!'],
+  stageLoss: ['闯关失败', 'Game Over'],
+  winner: ['{name} 获胜', '{name} wins'],
+  victory: ['胜 利', 'Victory!'],
+  defeat: ['惜 败', 'Defeat'],
+  cleared: ['五关全胜　{name} 登顶！', '{name} cleared all five stages!'],
+  nextOpponent: ['下一关　VS　{name}', 'Up next · {name}'],
+  combo: ['最高连击', 'Best combo'],
+  damage: ['总伤害', 'Damage'],
+  parries: ['完美弹反', 'Parries'],
+  advance: ['进入下一关', 'Next Stage'],
+  replay: ['再次闯关', 'Play Arcade Again'],
+  retryStage: ['再战本关', 'Retry Stage'],
+  rematch: ['再来一场', 'Rematch'],
+
+  // Fighter guide
+  assign: ['设为 {side}', 'Pick for {side}'],
+  zoom: ['切换全身特写 (Z)', 'Toggle close-up (Z)'],
+  grid: ['全员列表', 'Roster'],
+  closeUp: ['全身特写', 'Close-up'],
+  portrait: ['{name} 像素立绘', '{name} pixel portrait'],
+  prevFighter: ['上一位斗士', 'Previous fighter'],
+  nextFighter: ['下一位斗士', 'Next fighter'],
+  speed: ['速度', 'Speed'],
+  power: ['力量', 'Power'],
+  life: ['耐久', 'Health'],
+  preview: ['演示{move}', 'Preview {move}'],
+  previewSuper: ['演示必杀{move}', 'Preview super move {move}'],
+  demo: ['演示', 'Try'],
+  skillTag: ['技能', 'SKILL'],
+
+  // Music and effects
+  soundOn: ['声音已开启', 'Sound on'],
+  soundOff: ['已静音', 'Muted'],
+  music: ['背景音乐', 'Music'],
+  effects: ['战斗音效', 'Effects'],
+  songs: ['选曲', 'Tracks'],
+  auto: ['跟随场景', 'Auto'],
+  lobby: ['选人大厅', 'Fighter Select'],
+  introTrack: ['开机序曲', 'Boot Sequence'],
+  forestTrack: ['林间月影', 'Moonlit Woods'],
+  neonTrack: ['霓虹脉冲', 'Neon Pulse'],
+  pierTrack: ['落日航线', 'Sunset Route'],
+  iceTrack: ['极光回响', 'Aurora Echo'],
+  magmaTrack: ['熔核过载', 'Core Overload'],
+  reset: ['恢复默认', 'Reset'],
+  done: ['完成', 'Done'],
+  zeroVolume: ['音乐音量为 0', 'Music at 0%'],
+  muted: ['声音已关闭', 'Sound off'],
+  mute: ['静音', 'Mute'],
+  unmute: ['开启', 'Unmute'],
+
+  // HUD and touch controls
+  dummy: ['陪练', 'Dummy'],
+  still: ['静止', 'Idle'],
+  spar: ['对打', 'Spar'],
+  touchJump: ['跳', 'Jump'],
+  touchGuard: ['防', 'Guard'],
+  touchLight: ['轻', 'Light'],
+  touchHeavy: ['重', 'Heavy'],
+  touchSkill: ['技', 'Skill'],
+  touchSuper: ['必', 'EX'],
+  seconds: ['{n}秒', '{n}s'],
+  hits: ['{n} 连击', '{n} HIT'],
+  points: ['{n} 伤害', '{n} DMG'],
+  trainingHud: ['训练', 'TRAINING'],
+  stageHud: ['第 {n} 关', 'STAGE {n}'],
+  go: ['开战！', 'FIGHT!'],
+  ready: ['准备', 'READY'],
+  draw: ['平局', 'DRAW'],
+  timeout: ['时间到', 'TIME UP'],
+  perfect: ['完胜！', 'PERFECT!'],
+  armor: ['霸体', 'ARMOR'],
+  low: ['能量不足', 'NEED EX'],
+  locked: ['冷却 {n}秒', 'WAIT {n}s'],
+  parry: ['弹反！', 'PARRY!'],
+  break: ['破防！', 'BREAK!'],
+}
+
+export let language = 'zh'
+export function resolveLanguage(requested, saved, browserLanguages = []) {
+  for (const candidate of [requested, saved, ...browserLanguages]) {
+    if (typeof candidate !== 'string') continue
+    const code = candidate.toLowerCase().split(/[-_]/)[0]
+    if (code === 'zh' || code === 'en') return code
+  }
+  return 'en'
+}
+
+export function setLanguage(code) {
+  language = resolveLanguage(code)
+}
+
+export function t(key, values) {
+  const text = messages[key][language === 'zh' ? 0 : 1]
+  return values ? text.replace(/\{(\w+)\}/g, (_, name) => values[name]) : text
+}

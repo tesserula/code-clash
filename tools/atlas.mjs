@@ -11,7 +11,7 @@ const browser = await chromium.launch({
 })
 try {
   const html = await buildGame(true)
-  const page = await browser.newPage()
+  const page = await browser.newPage({ locale: process.env.GAME_LANG || 'zh' })
   const js = (
     await build({
       stdin: {

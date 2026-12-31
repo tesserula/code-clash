@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import { resolve } from 'node:path'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
-  const page = await browser.newPage()
+  const page = await browser.newPage({ locale: process.env.GAME_LANG || 'zh' })
   page.on('pageerror', (err) => console.error(err))
   page.on('console', (msg) => {
     if (msg.type() === 'error') console.error(msg.text())

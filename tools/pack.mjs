@@ -19,6 +19,8 @@ const sources = (directory) =>
 const entries = [
   'index.html',
   'README.md',
+  'README.zh-CN.md',
+  '.github/workflows/pages.yml',
   'package.json',
   'package-lock.json',
   '.gitignore',
@@ -41,6 +43,9 @@ const entries = [
   'preview/roster.png',
   'preview/arenas.png',
   'preview/skill.png',
+  ...['title', 'duel', 'fighters', 'roster', 'arenas', 'skill'].map(
+    (name) => 'preview/en/' + name + '.png',
+  ),
   'preview/Code-Clash.mp4',
 ]
 try {

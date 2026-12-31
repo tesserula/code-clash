@@ -6,7 +6,10 @@ const html = await buildGame(true)
 const out = process.env.OUT || '.cache/gallery'
 mkdirSync(out, { recursive: true })
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const page = await browser.newPage({
+    locale: process.env.GAME_LANG || 'zh',
+    viewport: { width: 1440, height: 900 },
+  })
   page.on('pageerror', (e) => console.error(e))
   await page.route('http://localhost/', (r) => r.fulfill({ contentType: 'text/html', body: html }))
   await page.addInitScript(() => {

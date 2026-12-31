@@ -2,7 +2,10 @@ import esbuild from 'esbuild'
 import { chromium } from 'playwright-core'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
-  const page = await browser.newPage({ viewport: { width: 1340, height: 1040 } })
+  const page = await browser.newPage({
+    locale: process.env.GAME_LANG || 'zh',
+    viewport: { width: 1340, height: 1040 },
+  })
   const js = await esbuild.build({
     stdin: {
       contents: `

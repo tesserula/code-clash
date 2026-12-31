@@ -1,3 +1,4 @@
+import { language, resolveLanguage, setLanguage, t } from './i18n.js'
 import { Selection, viewport, $ } from './menu.js'
 import { Landscape } from './landscape.js'
 import { Sound } from './sound.js'
@@ -31,6 +32,10 @@ function save(key, data) {
 
 class Game {
   constructor() {
+    const requested = new URL(location.href).searchParams.get('lang')
+    setLanguage(
+      resolveLanguage(requested, read('language', null), navigator.languages || [navigator.language]),
+    )
     this.canvas = $('scene')
     this.ctx = this.canvas.getContext('2d', { alpha: false })
     this.land = new Landscape()
@@ -54,7 +59,7 @@ class Game {
     this.resize()
     window.addEventListener('resize', () => this.resize())
     document.addEventListener('fullscreenchange', () => {
-      $('full').innerHTML = icon(document.fullscreenElement ? 'exit' : 'full')
+      this.selection.fullscreenLabel()
       this.resize()
     })
     const enableAudio = () => this.sound.unlock()
@@ -91,6 +96,27 @@ class Game {
     this.input.clear()
     if (this.match && !this.panel && this.match.phase !== 'done') this.pause()
   }
+  toggleLanguage() {
+    setLanguage(language === 'en' ? 'zh' : 'en')
+    save('language', language)
+    // An explicit link wins over a saved preference. Keep that link current on a manual switch.
+    const url = new URL(location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', language)
+      try {
+        history.replaceState(history.state, '', url)
+      } catch {}
+    }
+    this.selection.localize()
+    this.input.localize()
+    if (this.match) {
+      this.battle.localize(this.match)
+      this.input.paint(this.match)
+      pausePanel(this)
+      if (this.keyboardFocus) $('modal').querySelector('[data-cmd="language"]').focus()
+    }
+    this.sound.play('select', 1.2)
+  }
   toggleAudio() {
     this.sound.set(!this.sound.enabled)
     save('audio', this.sound.enabled)
@@ -98,7 +124,7 @@ class Game {
     if (this.panel === 'mixer') this.refreshMixer()
     $('sound').setAttribute('aria-pressed', this.sound.enabled)
     this.sound.play('select')
-    this.toast(this.sound.enabled ? '声音已开启' : '已静音')
+    this.toast(t(this.sound.enabled ? 'soundOn' : 'soundOff'))
   }
   configure(change) {
     this.sound.configure(change)
@@ -120,7 +146,7 @@ class Game {
         await document.documentElement.requestFullscreen()
       else throw Error()
     } catch {
-      this.toast('当前窗口不支持全屏')
+      this.toast(t('noFullscreen'))
     }
   }
   toast(text) {
@@ -229,7 +255,9 @@ class Game {
       e.preventDefault()
     if (e.repeat) return
     this.sound.unlock()
-    if (key === 'KeyM') {
+    if (key === 'KeyG' && ((!this.match && !this.panel) || this.panel === 'pause')) {
+      this.toggleLanguage()
+    } else if (key === 'KeyM') {
       this.toggleAudio()
       if (this.panel === 'pause') pausePanel(this)
     } else if (key === 'KeyN' && (!this.panel || this.panel === 'pause')) this.mixer()

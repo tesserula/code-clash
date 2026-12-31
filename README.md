@@ -1,121 +1,134 @@
 # Code Clash · 代码擂台
 
-Pick one of 24 programming languages and battle the CPU or a friend across five pixel-art arenas, right in your browser.
+**[Play now](https://tesserula.github.io/code-clash/?lang=en)** · [中文在线玩](https://tesserula.github.io/code-clash/?lang=zh) · [中文说明](README.zh-CN.md) · [Download the offline game and source](https://github.com/tesserula/code-clash/archive/refs/heads/main.zip)
 
-**[下载 Code Clash](https://github.com/tesserula/code-clash/archive/refs/heads/main.zip)** · [查看单文件游戏](index.html)
+Can Rust's returning gear catch MoonBit mid-kick? Pick one of 24 programming languages and take on the CPU or a friend across five pixel-art arenas. Each fighter has a signature move and an EX super.
 
-解压后双击 **`index.html`** 即可开玩。音乐、音效、字体和游戏逻辑都已内嵌。只复制这个文件也能离线玩。
+[![MoonBit lands a flying kick on Rust](preview/en/duel.png)](https://tesserula.github.io/code-clash/?lang=en)
 
-![Rust 的齿轮被 MoonBit 一脚踢飞](preview/duel.png)
+[46-second gameplay video (Chinese UI)](preview/Code-Clash.mp4) · [Fighter select](preview/en/title.png) · [Fighter guide](preview/en/fighters.png) · [Move preview](preview/en/skill.png) · [Full roster](preview/en/roster.png) · [Stages and music](preview/en/arenas.png)
 
-[46 秒实机演示](preview/Code-Clash.mp4) · [选人画面](preview/title.png) · [语言图鉴](preview/fighters.png) · [全身特写与试招](preview/skill.png) · [高清全员图](preview/roster.png) · [五座擂台与配乐](preview/arenas.png)
+The [default link](https://tesserula.github.io/code-clash/) follows your browser's language preferences and falls back to English. Use the **中文 / EN** button on the select screen, the language button in the pause menu, or press **G** on either screen. Your fighters, match progress and audio settings stay intact. The game remembers your choice when local storage is available. Share a link ending in `?lang=en` or `?lang=zh` to open a specific language.
 
-## 看角色，听配乐
+To play offline, unzip the download and open **`index.html`**. You can copy that single file to another computer. It includes both languages, all music and sound effects, fonts and game logic.
 
-按 **B** 打开图鉴，选中角色后点立绘或按 **Z** 看全身特写。试着切到 Go 看飞行护目镜，切到 TypeScript 看箭袋，或看 Bash 屏幕上闪动的光标。用左右键或在立绘上横滑切换斗士。按 **L** 演示专属技，按 **I** 演示必杀。练习靶使用和正式比赛相同的判定，不影响选人或对战记录。再按 **Z** 回到列表。
+## Your first fight
 
-浏览器需要一次交互才能启动声音。第一次打开时点击游戏或按键即可。点右上角的喇叭或按 **N** 打开选曲面板，分别调节背景音乐和音效。默认按场景换歌，点曲目卡片可以锁定循环，点「跟随场景」可恢复自动切换。按 **M** 一键静音或恢复。浏览器允许本地存储时会记住音量、选曲、静音和难度设置。
+Press **Enter** to start as Rust against MoonBit. Press **L** to throw the gear, then hold **D** to chase it. Once you're in range, hold **J** to chain three light hits, or switch to **K** after the first or second hit. Tap **S** right before MoonBit's kick lands to parry and strike back.
 
-| 场地 | 曲目 | 看台外的景物 |
-| --- | --- | --- |
-| 选人大厅 | 开机序曲 | 角色待机和图鉴试招 |
-| 月牙森林 | 林间月影 | 溪谷瀑布、灯火吊桥、林间萤火 |
-| 霓虹终端 | 霓虹脉冲 | 空中航线、高架列车、屋顶电缆 |
-| 日落港湾 | 落日航线 | 远帆、吊机和海面落日倒影 |
-| 极光雪原 | 极光回响 | 极光、飞雪和小屋的炊烟 |
-| 熔岩核心 | 熔核过载 | 远山、火山喷发和飘动的火星 |
+Try MoonBit's **L** kick into **K** on hit, or use Zig's rising sting to clear PHP's ground shock wave. JavaScript calls down lightning on a delay, Kotlin slips behind opponents, and Ruby steals health. Both sides can pick the same language. The fighter on the right gets an alternate palette.
 
-移动和跳跃会带动多层背景。轻击、重击、格挡、弹反、破防和击倒有不同的停顿和音效。击飞后碰墙会迸出碎屑，落地会扬起对应场地的尘土或冰屑。支持双马达震动的手柄可提供受击反馈。系统开启「减少动态效果」后会关闭镜头震动、命中特写推进、场景视差和手柄震动。
+## Game modes
 
-## 第一局
+Press **V** or use the controller button at the top left. Choose a mode, CPU level and stage, then press **Confirm**.
 
-默认是 Rust 对 MoonBit。按 **Enter** 开战，按 **L** 抛出齿轮，然后按住 **D** 追上去。靠近后按住 **J**，首击命中可以打满三段，也可以在前两段接 **K** 重击。对手起脚时点按 **S**，弹反成功后立即轻击反打。
-
-用 MoonBit 试试按 **L** 飞踢，命中时马上轻点 **K** 追击。用 Zig 对阵 PHP，看到大象跺脚就按 **L**，越过地面震波再俯冲。
-
-想换个打法，试试 JavaScript 的延迟落雷、Kotlin 的绕背瞬移或 Ruby 的吸血宝石。在图鉴中按 **1** 设为自己，按 **2** 设为对手。允许同一语言内战，右方会变色。
-
-## 选择模式
-
-按 **V** 或点左上角的手柄图标。选好模式、难度和场地后点「确认选择」。
-
-| 模式 | 玩法 |
+| Mode | How to play |
 | --- | --- |
-| 人机对战 | 选定电脑对手，新手、普通、高手三档难度。每回合 60 秒，先胜两局者赢。 |
-| 本地双人 | 共用一块键盘、两只手柄或同一块触屏。先胜两局者赢，只支持同设备对战。 |
-| 街机闯关 | 选定第一位对手，再随机抽取四位不同的对手。每关一局决胜，输掉后可重试本关。 |
-| 训练模式 | 时间无限，生命自动恢复，必杀能量全满，技能冷却缩短。按 T 或点陪练按钮，在静止、防御和对打间切换。 |
+| VS CPU | Pick an opponent and choose Easy, Normal or Hard. Win two 60-second rounds. |
+| Local VS | Share a keyboard, two gamepads or a touchscreen. First to two rounds wins. Both players use the same device. |
+| Arcade | Choose your first rival, then face four more distinct opponents. Win one round per stage. Retry the current stage if you lose. |
+| Training | Unlimited time and EX, regenerating health and shorter cooldowns. Press **T** or tap **Dummy** to cycle through Idle, Guard and Spar. |
 
-五座擂台依次为月牙森林、霓虹终端、日落港湾、极光雪原和熔岩核心。街机模式逐关切换，其余模式可以自行选择场地。倒计时归零时，剩余生命比例较高的一方获胜。平局不计分，自动加赛。
+Arcade visits the five stages in order. Other modes let you choose the arena. If time runs out, the fighter with the higher percentage of health wins. A draw triggers an extra round without changing the score.
 
-## 操作
+## Controls
 
-| 动作 | 1P | 2P | 标准手柄 |
+| Action | 1P | 2P | Standard gamepad |
 | --- | --- | --- | --- |
-| 移动 | A / D | ← / → | 左摇杆或方向键 |
-| 跳跃 | W | ↑ | 上 |
-| 防御 | S | ↓ | 下或 LB |
-| 轻击 | J | 1 | A |
-| 重击 | K | 2 | B |
-| 专属技能 | L | 3 | X |
-| EX 必杀 | I 或空格 | 4 | Y |
-| 开战 / 暂停 | Enter / Esc 或 P | 同左 | Start |
+| Move | A / D | ← / → | Left stick or D-pad |
+| Jump | W | ↑ | Up |
+| Guard | S | ↓ | Down or LB |
+| Light | J | 1 | A |
+| Heavy | K | 2 | B |
+| Special | L | 3 | X |
+| EX super | I or Space | 4 | Y |
+| Start / Pause | Enter / Esc or P | Same | Start |
 
-2P 可用键盘上排数字或小键盘 1–4，小键盘 0 也可以放必杀。触屏设备会显示虚拟按键，支持多指操作。双人同屏推荐横屏。手柄请先连接并按一下按键，识别情况取决于设备和浏览器。
+2P can also use numpad 1–4 and numpad 0 for EX. Touch devices get multi-touch buttons. Rotate to landscape for two players. Connect gamepads and press a button to activate them. Controller support depends on your browser and device.
 
-- **选人**　A / D 切换 1P，← / → 切换对手。Q / E 翻页，数字 1–8 选择当前页角色，R 随机配对。也可以先点大角色或名字，再点头像。右键头像可直接设为对手。
-- **图鉴**　B 打开或关闭，方向键选择角色，Z 切换全身特写，L / I 试招。手柄用 RB 切换特写，X / Y 试招。Enter 指派给当前一侧。
-- **手柄选人**　左右切换，按住 LB 再按左右切换对手。RB 翻页，X 随机，Y 选模式，Select 打开图鉴，A 确认，B 返回。
-- **通用快捷键**　H 查看双方招式与按键，Esc 返回，N 选曲和调音，M 静音，F 切换全屏。切到其他窗口时自动暂停。
-- **进攻**　连续轻按同一方向两次可以冲刺。空中可出一次攻击。蓝绿色短条充满时可以放专属技能，黄色 EX 条蓄满后可以发动必杀。
-- **防守**　按住防御会格挡，连续挡下攻击会消耗防御值，耗尽便会破防。快要被击中时才按下防御，有 6 个模拟帧的弹反窗口。弹反能增加能量，并短暂强化下一击。
+- **Fighter select** — Press A / D for 1P and ← / → for the opponent. Q / E change pages, 1–8 select a portrait, and R picks a random pair. Tap a fighter or their name to choose a side, then a portrait to change fighters. Right-click a portrait to set the opponent directly.
+- **Fighter guide** — Press B to open or close. Choose a fighter with the arrow keys. Press Z for a close-up, L to try a Special and I for a Super. Press 1 or 2 to assign the fighter or Enter to pick for the current side. On a controller, use RB for a close-up and X / Y for previews.
+- **Controller menus** — Move left or right to change your fighter. Hold LB to change the opponent. RB turns the page, X shuffles, Y opens modes, Select opens the guide, A confirms and B goes back.
+- **Shortcuts** — H shows controls and both fighters' moves. Esc goes back or pauses, N opens music settings, M mutes, and F toggles fullscreen. G switches languages at fighter select or while paused. Switching windows pauses the match.
+- **Attack** — Double-tap a direction to dash. You can attack once per jump. The short blue bar shows when your Special is ready. Fill the yellow EX meter to use a Super.
+- **Defense** — Hold Guard to block. Repeated hits drain your guard and can break it. Guard in the six simulation frames before impact to parry, build energy and briefly power up your next hit.
 
-## 24 位斗士
+## Fighters
 
-![24 名语言斗士的全身图、称号和专属技](preview/roster.png)
+[![All 24 programming language fighters](preview/en/roster.png)](https://tesserula.github.io/code-clash/?lang=en)
 
-| 语言 | 斗士 | 专属技能 | EX 必杀 | 招式特点 |
+| Language | Fighter | Special | EX super | How the special works |
 | --- | --- | --- | --- | --- |
-| Rust | 铁钳先锋 | 所有权飞轮 | 借用终结 | 投出会折返的齿轮，回程也能命中。 |
-| Python | 缠斗术士 | 切片双牙 | 无限循环 | 连续吐出两颗快慢不同的毒牙。 |
-| JavaScript | 闪电猫 | 异步闪电 | 事件风暴 | 在对手脚下留下标记，延迟落雷。 |
-| Go | 疾速地鼠 | 协程分身 | 并发暴走 | 放出两个向前奔袭的协程分身。 |
-| C++ | 重装骑士 | 模板重斩 | 超频巨剑 | 横斩近处对手，把目标挑飞。 |
-| Java | 热浪拳手 | 蒸汽喷射 | 虚拟机过载 | 喷出连击蒸汽，克制空中突进。 |
-| TypeScript | 深蓝夜枭 | 类型追踪 | 类型封印 | 追踪箭会向对手的高度弯折。 |
-| MoonBit | 月影飞兔 | 月弧飞踢 | 新月连闪 | 高速突进飞踢，命中可接重击。 |
-| C | 钢角犀牛 | 指针冲撞 | 内存爆破 | 蓄力后带着霸体冲锋，抵御一次攻击。 |
-| C# | 翡翠小龙 | 委托飞刃 | 龙焰领域 | 斜向掷刃，落地后会弹起。 |
-| Swift | 赤羽猎手 | 雨燕升空 | 极速掠影 | 升空上挑，适合拦截跳跃或追击。 |
-| Kotlin | 幻彩狐 | 空值穿梭 | 协程幻境 | 闪到目标身边，从侧后方出击。 |
-| PHP | 巨力象 | 数组震荡 | 全栈地震 | 跺脚放出沿地面推进的震波。 |
-| Ruby | 红晶翼蝠 | 宝石汲取 | 血色宝石 | 红晶命中后回复少量生命。 |
-| Lua | 星夜巫猫 | 残月坠击 | 满月降临 | 召来一颗斜向坠落的月石。 |
-| Zig | 电光蜂 | 折线突刺 | 零耗爆闪 | 先上升再斜刺，越过低空飞弹。 |
-| Dart | 飞镖忍蛙 | 三向飞镖 | 飞镖暴雨 | 三枚飞镖呈扇形散开，近身可多次命中。 |
-| Scala | 赤鳞龙 | 阶梯烈焰 | 熔岩回旋 | 三道火柱依次从地面升起。 |
-| Elixir | 紫焰精灵 | 管道传送 | 不灭凤凰 | 在对手身后开门，反向射出火球。 |
-| Haskell | 函数山羊 | 惰性光球 | 无限递归 | 光球先悬停，随后加速扑向目标。 |
-| R | 统计浣熊 | 正态抛射 | 概率极限 | 沿抛物线丢出两枚弹球。 |
-| Julia | 三色花灵 | 多重派发 | 奇点绽放 | 三色种子以不同速度接连飞出。 |
-| OCaml | 沙丘驼客 | 模式沙暴 | 沙海奔流 | 放出一阵缓慢推进的旋风。 |
-| Bash | 终端机兵 | 命令射线 | 超级用户 | 瞄准后发射贯穿屏幕的水平光束。 |
+| Rust | Ironclaw | Ownership Wheel | Borrow Breaker | Throw a gear that can hit again on its way back. |
+| Python | Coil Mage | Slice Fangs | Infinite Loop | Fire two venomous fangs at different speeds. |
+| JavaScript | Volt Cat | Async Bolt | Event Storm | Mark the ground under your rival for a delayed strike. |
+| Go | Speedy Gopher | Goroutine Rush | Parallel Frenzy | Send two goroutine doubles charging forward. |
+| C++ | Armored Knight | Template Slash | Overclock Blade | Launch a nearby rival with a sweeping slash. |
+| Java | Heatwave Boxer | Steam Burst | JVM Overload | Catch airborne rivals in a multi-hit jet of steam. |
+| TypeScript | Dusk Owl | Type Tracker | Type Lock | Fire an arrow that curves to follow your rival’s height. |
+| MoonBit | Moonshadow Hare | Lunar Kick | Crescent Blitz | Dash in with a flying kick. Chain into Heavy on hit. |
+| C | Ironhorn Rhino | Pointer Rush | Memory Blast | Wind up, then charge through one incoming hit. |
+| C# | Jade Drake | Delegate Blade | Dragonfire Zone | Throw a blade that bounces off the ground. |
+| Swift | Scarlet Hunter | Swift Ascent | Sonic Streak | Rise into an uppercut to intercept jumps or juggle. |
+| Kotlin | Prism Fox | Null Shift | Coroutine Mirage | Blink past your rival and strike from behind. |
+| PHP | Mighty Elephant | Array Quake | Full Stack Fault | Stomp to send a shock wave along the ground. |
+| Ruby | Crystal Bat | Gem Drain | Crimson Gem | Recover a little health when the red crystal hits. |
+| Lua | Starlit Familiar | Moonfall | Full Moon | Call down a moonstone at a steep angle. |
+| Zig | Spark Bee | Zigzag Sting | Zero-Cost Flash | Rise over low shots, then dive in with a sting. |
+| Dart | Ninja Frog | Triple Dart | Dart Storm | Fan out three darts. Land multiple hits up close. |
+| Scala | Scarlet Drake | Flame Steps | Lava Spiral | Raise three pillars of fire in quick succession. |
+| Elixir | Violet Wisp | Pipe Portal | Eternal Phoenix | Open a portal behind your rival to fire at their back. |
+| Haskell | Lambda Ram | Lazy Orb | Recursion Loop | Launch a hovering orb that speeds toward its target. |
+| R | Stats Raccoon | Bell Curve | Limit Theorem | Lob two bouncing balls in an arc. |
+| Julia | Tri-Bloom | Multi Dispatch | Singular Bloom | Launch three colored seeds at different speeds. |
+| OCaml | Dune Wanderer | Pattern Storm | Desert Surge | Release a slow-moving whirlwind. |
+| Bash | Terminal Bot | Command Beam | Superuser | Aim, then fire a beam across the entire stage. |
 
-## 修改游戏
+## Art, arenas and music
 
-只玩游戏无需安装任何工具。开发使用 Node.js 和 npm，推荐 Node.js 22 或更新版本。第一次在解压后的目录执行 `npm ci`，随后可使用以下命令。
+In the fighter guide, tap the portrait or press **Z** to see Go's goggles, TypeScript's quiver or Bash's blinking cursor. Swipe across the portrait or use the arrow keys to browse. Move previews use the same hit detection as a match, without changing your picks or stats.
 
-| 命令 | 用途 |
+Click or press a key to enable audio. Press **N** or click the speaker to adjust music and sound effects separately. Music follows the stage by default. Pick a track to loop it or select **Auto** to follow the stage again. Press **M** to mute or unmute. Your browser saves volume, track, mute and difficulty preferences when local storage is available.
+
+| Stage | Track | Look for |
+| --- | --- | --- |
+| Fighter Select | Boot Sequence | Idle poses and move previews |
+| Crescent Forest | Moonlit Woods | A waterfall, a lantern-lit bridge and fireflies |
+| Neon Terminal | Neon Pulse | Air traffic, elevated trains and rooftop cables |
+| Sunset Harbor | Sunset Route | Distant sails, cranes and reflections |
+| Aurora Fields | Aurora Echo | Northern lights, snow and chimney smoke |
+| Magma Core | Core Overload | Mountain ridges, eruptions and drifting embers |
+
+The scenery moves in layers as fighters jump and move. Hits, blocks, parries, guard breaks and knockouts each have distinct timing and sound. Wall impacts throw debris, and landings kick up dust or ice. Compatible dual-rumble controllers respond to hits. The system's reduced motion preference disables screen shake, impact zoom, parallax and rumble.
+
+## Development
+
+The game runs in your browser without installation. To work on the source, use Node.js 22 or newer and run `npm ci` in the project folder.
+
+| Command | Purpose |
 | --- | --- |
-| `npm start` | 在本机启动开发版，浏览器访问 http://127.0.0.1:4764/ ，修改后刷新。 |
-| `npm run build` | 将源码和资源打包为单文件 `index.html`。 |
-| `npm test` | 运行战斗规则、24 种技能和 576 组对阵测试。 |
-| `npm run balance -- 16 1` | 让所有不同角色交换左右站位，每种站位对打 16 局，统计胜率。第二个参数 0、1、2 分别对应三档难度。结果仅反映电脑对局。 |
-| `npm run verify` | 重建游戏并执行战斗与浏览器测试。需要 Chrome，可用 `CHROME_PATH` 指定可执行文件。已安装对应 Playwright 引擎时，也会测试 Firefox 和 WebKit。 |
-| `npm run poster` | 从游戏画布导出全员图 `preview/roster.png` 和场景图 `preview/arenas.png`。需要 Chrome。 |
-| `npm run record` | 用预录的按键驱动游戏，在 `preview/` 生成 60 帧实机视频和截图。用 Web Audio 重放相同的声音事件。需要 Chrome 及带 libx264、AAC 的 FFmpeg。 |
-| `npm run bundle` | 重新构建，收集离线游戏、说明、素材、源码、测试和现有预览，生成 ZIP。需要 zip 和 unzip。 |
+| `npm start` | Start the development build at http://127.0.0.1:4764/ and refresh after edits. |
+| `npm run build` | Rebuild the self-contained offline `index.html`. |
+| `npm run build:pages` | Build the static site in `dist/` with separately loaded fonts and audio. |
+| `npm test` | Check translations, combat, 24 specials and 576 matchups. |
+| `npm run test:pages` | Test the production game in Chrome under a local Pages-style subdirectory. |
+| `npm run balance -- 16 1` | Simulate 16 fights per side for every distinct pair at CPU level 1. Levels range from 0 to 2. Results describe CPU play only. |
+| `npm run verify` | Rebuild both editions and run unit and browser tests. Requires Chrome. Set `CHROME_PATH` to override the executable. Playwright Firefox and WebKit are also tested if installed. |
+| `npm run screenshots` | Replay scripted inputs in Chrome to capture the menu, guide, preview and battle. |
+| `npm run poster` | Use Chrome to render the full roster and arena posters from the game. |
+| `npm run record` | Render a 60 fps gameplay video with synchronized Web Audio. Requires Chrome and FFmpeg with libx264 and AAC. |
+| `npm run bundle` | Build the offline file and package it with documentation, sources, tests, assets and previews. Requires zip and unzip. |
 
-角色数值、招式和文字在 `src/roster.js`。判定与 60 Hz 模拟在 `src/combat.js`、`src/skills.js`。人物绘制由 `src/fighters.js` 和 `src/beasts.js` 组织。装备、衣饰与面部细节在 `armory.js`、`outfits.js` 和 `signatures.js`。图鉴试招使用 `study.js`。场地和景深在 `landscape.js`、`stages.js` 和 `depth.js`。命中反馈在 `effects.js`、`impulse.js` 和 `battle-view.js`。音频素材放在 `assets/`，由 `sound.js` 和 `cues.js` 调度。发布版不依赖服务器。
+Preview tools and CPU statistics default to Chinese. Set `GAME_LANG=en` to use English, for example `GAME_LANG=en npm run poster`. English previews go in `preview/en/`.
 
-像素画按参考图风格用 Canvas 绘制。配乐与音效由 Sound 为本游戏生成。界面使用 TakWolf 的 Fusion Pixel Font，遵循 SIL Open Font License 1.1，详见 [字体许可](assets/Fusion-Pixel-LICENSE.txt)。
+## GitHub Pages
+
+Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml), which installs locked dependencies, runs unit tests and publishes the contents of `dist/`. The site contains just the game page, fonts and audio. For a fork, select **GitHub Actions** under **Settings → Pages**. Run `PAGES_URL=https://tesserula.github.io/code-clash/ node tests/pages.mjs` to check the live game. Run `npm run verify` before committing changes to keep the standalone file up to date.
+
+## Source and credits
+
+- `src/i18n.js` holds the interface strings and language selection rules. `src/roster.js` contains fighter stats and bilingual bios.
+- `combat.js` and `skills.js` run the 60 Hz simulation. `fighters.js` and `beasts.js` draw fighters, with details in `armory.js`, `outfits.js` and `signatures.js`. `study.js` runs move previews.
+- `landscape.js`, `stages.js` and `depth.js` draw the arenas. `effects.js`, `impulse.js` and `battle-view.js` handle hit feedback. `sound.js` and `cues.js` play the clips in `assets/`.
+
+The pixel art is drawn on Canvas. Sound generated the music and effects for this game. The interface uses TakWolf's Fusion Pixel Font under the [SIL Open Font License 1.1](assets/Fusion-Pixel-LICENSE.txt).

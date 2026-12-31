@@ -199,3 +199,29 @@ export function floodOutline(img, r, color, dy = 0) {
   box(c, 0, 0, a.width, a.height, color)
   return a
 }
+
+// Rasterize Han at the font's native 12px grid, then scale by whole pixels
+// to match the seven-row arcade lettering. Leave room for the outline.
+export function hanSprite(text, scale, color, shade = color, lean = 0) {
+  const glyph = surface(1, 16)
+  const ctx = glyph.getContext('2d')
+  ctx.font = '12px Pixel, sans-serif'
+  glyph.width = Math.ceil(ctx.measureText(text).width) + 4
+  ctx.font = '12px Pixel, sans-serif'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = color
+  ctx.fillText(text, 2, 8)
+  if (shade !== color) {
+    ctx.globalCompositeOperation = 'source-atop'
+    box(ctx, 0, 0, glyph.width, 4, '#ffffe5')
+    box(ctx, 0, 11, glyph.width, 5, shade)
+  }
+  const art = surface((glyph.width + 4) * scale, glyph.height * scale)
+  const g = art.getContext('2d')
+  g.imageSmoothingEnabled = false
+  for (let y = 0; y < glyph.height; y++) {
+    const x = Math.round((2 + (8 - y) * lean) * scale)
+    g.drawImage(glyph, 0, y, glyph.width, 1, x, y * scale, glyph.width * scale, scale)
+  }
+  return art
+}

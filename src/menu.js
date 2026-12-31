@@ -1,6 +1,7 @@
+import { t, language } from './i18n.js'
 import { surface, label, letters, textWidth } from './pixels.js'
 import { makeLogo, makeVS } from './logo.js'
-import { roster, modes, playerColors } from './roster.js'
+import { roster, playerColors } from './roster.js'
 import { drawFighter, portrait } from './fighters.js'
 import { shadow } from './landscape.js'
 import { icon } from './icons.js'
@@ -64,7 +65,6 @@ export class Selection {
     })
     for (let i = 0; i < 3; i++) {
       const b = document.createElement('button')
-      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 页')
       b.onclick = () => this.turn(i - this.page)
       $('pages').append(b)
     }
@@ -79,7 +79,6 @@ export class Selection {
         '</button><button class="artHit" tabindex="-1"></button>'
       part.querySelectorAll('.change').forEach((b, j) => {
         b.onclick = () => this.cycle(i, j ? 1 : -1)
-        b.setAttribute('aria-label', (i ? '对手' : '我方') + (j ? '下一个角色' : '上一个角色'))
       })
       part.querySelector('.name').onclick = () => this.focus(i, true)
       part.querySelector('.artHit').onclick = () => this.focus(i, true)
@@ -91,11 +90,38 @@ export class Selection {
     $('start').onclick = () => app.start()
     $('mode').onclick = () => app.showModes()
     $('help').onclick = () => app.help()
-    $('guide').innerHTML = icon('book') + '<span>图鉴</span>'
+    $('language').onclick = () => app.toggleLanguage()
     $('guide').onclick = () => app.guide()
     $('full').onclick = () => app.fullscreen()
     $('sound').onclick = () => app.mixer()
+    this.localize()
+  }
+  localize() {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
+    document.title = t('title')
+    document.querySelector('meta[name="description"]').content = t('description')
+    for (const el of document.querySelectorAll('[data-label]')) {
+      const { label, hint, keyhint } = el.dataset
+      el.setAttribute('aria-label', t(label))
+      if (hint) el.title = t(hint)
+      if (keyhint) el.title = t(label) + ' (' + keyhint + ')'
+    }
+    document.querySelector('#title b').textContent = t('subtitle')
+    $('language').innerHTML =
+      icon('globe') + (language === 'zh' ? '<span lang="en">EN</span>' : '<span lang="zh-CN">中文</span>')
+    $('guide').innerHTML = icon('book') + '<span>' + t('guide') + '</span>'
+    for (const [i, b] of [...$('pages').children].entries())
+      b.setAttribute('aria-label', t('page', { n: i + 1 }))
+    $('live').textContent = ''
+    $('toast').textContent = ''
     this.refresh()
+  }
+  fullscreenLabel() {
+    const full = !!document.fullscreenElement
+    const label = t(full ? 'exitFullscreen' : 'fullscreen')
+    $('full').innerHTML = icon(full ? 'exit' : 'full')
+    $('full').setAttribute('aria-label', label)
+    $('full').title = label + ' (F)'
   }
   turn(dir) {
     this.page = mod(this.page + dir, 3)
@@ -118,7 +144,7 @@ export class Selection {
     this.anim[side] = this.app.time
     this.app.sound.play('select', side ? 0.91 : 1.04)
     this.refresh()
-    $('live').textContent = this.tags()[side] + ' 选择了 ' + roster[index].name
+    $('live').textContent = t('selected', { side: this.tags()[side], name: roster[index].name })
   }
   cycle(side, d) {
     this.pick(side, this.picks[side] + d)
@@ -139,17 +165,16 @@ export class Selection {
   refresh() {
     const app = this.app,
       tags = this.tags()
-    $('mode').innerHTML =
-      icon('pad') + '<span>' + modes.find((x) => x[0] === app.mode)[1] + '</span>' + icon('down')
+    $('mode').innerHTML = icon('pad') + '<span>' + t(app.mode) + '</span>' + icon('down')
     $('start').innerHTML =
       icon('play') +
       '<span>' +
-      ({ arcade: '开始闯关', training: '开始训练' }[app.mode] || '开始对战') +
+      t({ arcade: 'arcadeStart', training: 'trainStart' }[app.mode] || 'battleStart') +
       '</span>'
     $('help').innerHTML = icon('help')
     $('sound').innerHTML = icon(app.sound.enabled ? 'sound' : 'mute') + '<span>BGM</span>'
     $('sound').setAttribute('aria-pressed', app.sound.enabled)
-    $('full').innerHTML = icon(document.fullscreenElement ? 'exit' : 'full')
+    this.fullscreenLabel()
     $('game').dataset.side = this.side
     for (const [i, node] of [...$('names').children].entries()) {
       const who = roster[this.picks[i]]
@@ -163,12 +188,17 @@ export class Selection {
       b.setAttribute('aria-pressed', this.side === i)
       b.title = who.name + ' · ' + who.title + '\n' + who.move + ' · ' + who.tip
       const hit = node.querySelector('.artHit')
-      hit.setAttribute('aria-label', '选择' + tags[i])
+      hit.setAttribute('aria-label', t('select') + ' ' + tags[i])
+      node.querySelectorAll('.change').forEach((arrow, j) => {
+        arrow.setAttribute('aria-label', t(j ? 'next' : 'previous', { side: tags[i] }))
+      })
       const hint = document.querySelector('.selectHint[data-side="' + i + '"]')
       hint.setAttribute('aria-pressed', this.side === i)
       hint.innerHTML =
         keys(i ? ['←', '→'] : ['A', 'D']) +
-        '<span class="words">选择 <strong>' +
+        '<span class="words">' +
+        t('select') +
+        ' <strong>' +
         tags[i] +
         '</strong></span>'
     }

@@ -1,18 +1,20 @@
 // Print a full-body roster from the game's own 24 animated profile canvases.
 import { chromium } from 'playwright-core'
 import { buildGame } from './build.mjs'
+import { language, setLanguage, t } from '../src/i18n.js'
 import { tracks } from '../src/cues.js'
 import { stageNames } from '../src/stages.js'
 import { mkdirSync, writeFileSync } from 'node:fs'
 const html = await buildGame(true)
-const out = process.env.OUT || 'preview'
+setLanguage(process.env.GAME_LANG || 'zh')
+const out = process.env.OUT || (language === 'zh' ? 'preview' : 'preview/en')
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({
   headless: true,
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }),
 })
 try {
-  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const p = await browser.newPage({ locale: language, viewport: { width: 1440, height: 900 } })
   await p.route('http://localhost/', (r) => r.fulfill({ body: html, contentType: 'text/html' }))
   await p.addInitScript(() => {
     window.requestAnimationFrame = () => 0
@@ -23,7 +25,7 @@ try {
     game.guide()
     return document.fonts.ready
   })
-  const png = await p.evaluate(() => {
+  const png = await p.evaluate((zh) => {
     const page = document.createElement('canvas')
     const cols = 6,
       rows = 4,
@@ -68,15 +70,16 @@ try {
     const length = 327
     c.drawImage(logo, margin - 10, 18, length, Math.round((length * logo.height) / logo.width))
     tile(362, 24, 2, 46, '#329479')
-    text('语言斗士图鉴', 386, 49, 36, '#097042')
-    text('语言斗士图鉴', 386, 46, 36, light)
+    const guideTitle = zh ? '语言斗士图鉴' : 'Fighter Guide'
+    text(guideTitle, 386, 49, 36, '#097042')
+    text(guideTitle, 386, 46, 36, light)
     for (let i = 0; i < 7; i++) {
       for (let y = 0; y < 14; y++)
         tile(637 + i * 12 + Math.floor((14 - y) / 2), 40 + y, 6, 1, i % 2 ? '#64c63c' : '#319252')
     }
     panel(W - margin - 201, 26, 201, 42, accent)
     panel(W - margin - 199, 28, 197, 38, '#03231e')
-    text('24 FIGHTERS', W - margin - 101, 46, 24, light, 'center')
+    text(zh ? '24 位斗士' : '24 FIGHTERS', W - margin - 101, 46, 24, light, 'center')
     for (let i = 0; i < 24; i++) {
       game.guidePick(i)
       const s = game.study
@@ -93,15 +96,15 @@ try {
       tile(x, y + 123, width, 38, '#031e21')
       tile(x, y + 123, width, 38, f.color + '0c')
       for (let j = 0; j < 4; j++) tile(x + 4 + j * 3, y + 126, 2, 2, f.color)
-      text(f.name, x + 10, y + 142, 18, f.color)
+      text(f.name, x + 10, y + 142, zh ? 18 : 16, f.color)
       text(f.title, x + width - 9, y + 135, 12, light, 'right')
       text(f.move, x + width - 9, y + 150, 12, '#add1c5', 'right')
     }
     return page.toDataURL('image/png')
-  })
+  }, language === 'zh')
   writeFileSync(out + '/roster.png', Buffer.from(png.split(',')[1], 'base64'))
   const stages = await p.evaluate(
-    ({ names, titles }) => {
+    ({ names, titles, zh }) => {
       const board = document.createElement('canvas')
       const col = ['#bcfa37', '#ff70cf', '#ffad61', '#69f9ff', '#ff7740']
       const W = 704,
@@ -121,7 +124,7 @@ try {
       }
       const logo = document.querySelector('#title canvas')
       c.drawImage(logo, 13, 10, 212, (212 * logo.height) / logo.width)
-      title('场地与配乐', 552, 32, 24, '#f7ffd9')
+      title(zh ? '场地与配乐' : 'Stages & Music', zh ? 552 : 512, 32, 24, '#f7ffd9')
       const scene = document.createElement('canvas')
       scene.width = 506
       scene.height = 186
@@ -136,8 +139,8 @@ try {
         c.fillRect(20, y, 664, 186)
         c.fillStyle = col[i]
         c.fillRect(18, y, 3, 186)
-        title('STAGE 0' + (i + 1), 37, y + 32, 12, col[i])
-        title(names[i], 36, y + 62, 24, '#fbffee')
+        title(zh ? '第 0' + (i + 1) + ' 关' : 'STAGE 0' + (i + 1), 37, y + 32, 12, col[i])
+        title(names[i], 36, y + 62, zh ? 24 : 17, '#fbffee')
         c.fillStyle = col[i] + '4f'
         c.fillRect(37, y + 94, 116, 1)
         title('BGM', 37, y + 118, 12, '#b5c6c2')
@@ -146,7 +149,7 @@ try {
           c.fillStyle = col[i]
           c.fillRect(78 + 5 * k, y + 123 - h, 3, h)
         }
-        title(titles[i], 37, y + 143, 18, col[i])
+        title(titles[i], 37, y + 143, zh ? 18 : 16, col[i])
         const t = [1.86, 6.3, 3.8, 1.33, 3.69][i]
         game.land.draw(ctx, t, 163, i, false, {})
         game.land.foreground(ctx, t, {})
@@ -154,7 +157,11 @@ try {
       }
       return board.toDataURL()
     },
-    { names: stageNames, titles: tracks.slice(1).map((t) => t[1]) },
+    {
+      names: stageNames.map((key) => t(key)),
+      titles: tracks.slice(1).map((track) => t(track[1])),
+      zh: language === 'zh',
+    },
   )
   writeFileSync(out + '/arenas.png', Buffer.from(stages.split(',')[1], 'base64'))
   console.log('Rendered 24 profiles and 5 arenas to ' + out)

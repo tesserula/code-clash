@@ -1,9 +1,12 @@
+import { language, setLanguage, t } from '../src/i18n.js'
 // Play every pair on both sides with the real AI. A diagnostic for outliers, not a human tier list.
 import assert from 'node:assert/strict'
 import { Match } from '../src/combat.js'
 import { roster, levels } from '../src/roster.js'
 import { seeded } from '../src/pixels.js'
 
+setLanguage(process.env.GAME_LANG || 'zh')
+const zh = language === 'zh'
 const repeats = Number(process.argv[2] ?? 8)
 const level = Number(process.argv[3] ?? 1)
 assert.ok(Number.isSafeInteger(repeats) && repeats > 0, 'Choose a positive number of runs')
@@ -43,14 +46,23 @@ for (let n = 0; n < repeats; n++) {
       }
     }
 }
-console.log('电脑强度', levels[level], '总局数', rounds, '平局', draws, '超时', timeouts)
+console.log(
+  zh ? '电脑强度' : 'CPU level',
+  t(levels[level]),
+  zh ? '总局数' : 'Rounds',
+  rounds,
+  zh ? '平局' : 'Draws',
+  draws,
+  zh ? '超时' : 'Timeouts',
+  timeouts,
+)
 console.table(
   scores
     .sort((a, b) => b.wins - a.wins)
     .map((s) => ({
-      语言: s.name,
-      场次: s.rounds,
-      胜率: ((100 * s.wins) / s.rounds).toFixed(1) + '%',
-      平均剩余生命: ((100 * s.hp) / s.rounds).toFixed(1) + '%',
+      [zh ? '语言' : 'Fighter']: s.name,
+      [zh ? '场次' : 'Matches']: s.rounds,
+      [zh ? '胜率' : 'Win rate']: ((100 * s.wins) / s.rounds).toFixed(1) + '%',
+      [zh ? '平均剩余生命' : 'Mean HP left']: ((100 * s.hp) / s.rounds).toFixed(1) + '%',
     })),
 )

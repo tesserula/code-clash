@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 import { keys } from './combat.js'
 import { $ } from './menu.js'
 const bindings = [
@@ -29,14 +30,12 @@ const bindings = [
   },
 ]
 const controls = {
-  left: '◀',
-  right: '▶',
-  jump: '跳',
-  guard: '防',
-  light: '轻',
-  heavy: '重',
-  skill: '技',
-  super: '必',
+  jump: 'touchJump',
+  guard: 'touchGuard',
+  light: 'touchLight',
+  heavy: 'touchHeavy',
+  skill: 'touchSkill',
+  super: 'touchSuper',
 }
 const codeOf = (code) => bindings.map((b) => keys[b[code]] || 0)
 export class Input {
@@ -187,14 +186,14 @@ export class Input {
           b.dataset.act = act
           b.dataset.player = i
           b.id = 'p' + i + act
-          b.setAttribute('aria-label', i + 1 + 'P ' + controls[act])
-          b.innerHTML = '<span>' + controls[act] + '</span>'
+          b.append(document.createElement('span'))
           group.append(b)
         }
         row.append(group)
       }
       panel.append(row)
     }
+    this.localize()
     const change = (id, b) => {
       const current = this.pointers.get(id)
       if (current === b) return
@@ -224,6 +223,13 @@ export class Input {
     for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
       panel.addEventListener(name, release)
   }
+  localize() {
+    for (const b of $('touch').querySelectorAll('[data-act]')) {
+      const { act, player } = b.dataset
+      b.setAttribute('aria-label', Number(player) + 1 + 'P ' + t(act))
+      b.firstChild.textContent = act === 'left' ? '◀' : act === 'right' ? '▶' : t(controls[act])
+    }
+  }
   paint(match) {
     const game = $('game')
     game.classList.toggle('touching', this.touching)
@@ -235,7 +241,7 @@ export class Input {
       superBtn.classList.toggle('full', p.meter === 100)
       const skill = $('p' + i + 'skill')
       skill.classList.toggle('cool', !!p.cool)
-      const text = p.cool ? Math.ceil(p.cool / 60) + 's' : '技'
+      const text = p.cool ? t('seconds', { n: Math.ceil(p.cool / 60) }) : t('touchSkill')
       if (skill.firstChild.textContent !== text) skill.firstChild.textContent = text
     }
   }

@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Code Clash · 代码擂台，一款以编程语言为主角的像素格斗游戏",
+  "description": "Code Clash · 代码擂台 — A bilingual pixel-art fighting game starring 24 programming languages. 24 种编程语言同台对战的中英双语像素格斗游戏。",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/tesserula/code-clash.git"
@@ -18,13 +18,17 @@
     "record": "node tools/record.mjs",
     "format": "prettier --write \"src/**/*.js\" src/style.css \"tests/**/*.mjs\" \"tools/**/*.mjs\" package.json",
     "bundle": "npm run build && node tools/pack.mjs",
-    "verify": "npm run build && npm test && npm run test:browser",
-    "balance": "node tools/balance.mjs"
+    "verify": "npm run build && npm test && npm run test:browser && npm run test:pages",
+    "balance": "node tools/balance.mjs",
+    "build:pages": "node tools/build.mjs --pages",
+    "test:pages": "npm run build:pages && node tests/pages.mjs",
+    "screenshots": "node tools/record.mjs --stills"
   },
   "devDependencies": {
     "@fontsource/fusion-pixel-12px-proportional-sc": "^6.0.3",
     "esbuild": "^0.27.3",
     "playwright-core": "1.65.0",
     "prettier": "^3.10.3"
-  }
+  },
+  "homepage": "https://tesserula.github.io/code-clash/"
 }

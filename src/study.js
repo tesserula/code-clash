@@ -1,8 +1,9 @@
+import { language, t as tr } from './i18n.js'
 import { Match, animation, keys } from './combat.js'
 import { battleMix } from './cues.js'
 import { drawFighter } from './fighters.js'
 import { Effects, polygon, disk } from './effects.js'
-import { box, surface, letters, seeded, spark } from './pixels.js'
+import { box, surface, letters, seeded, spark, hanSprite } from './pixels.js'
 import { shadow } from './landscape.js'
 
 const ink = '#041820',
@@ -194,6 +195,9 @@ export class Study {
     c.scale(scale, scale)
     c.drawImage(this.arena, -48, -216)
     c.restore()
-    letters(c, this.ex ? 'EX' : 'SKILL', 201, 11, 1, this.ex ? '#ffe946' : cream, 'right')
+    if (!this.ex && language === 'zh') {
+      this.tag ??= hanSprite(tr('skillTag'), 1, cream)
+      c.drawImage(this.tag, 174, 7)
+    } else letters(c, this.ex ? 'EX' : tr('skillTag'), 201, 11, 1, this.ex ? '#ffe946' : cream, 'right')
   }
 }

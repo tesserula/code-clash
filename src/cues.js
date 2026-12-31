@@ -1,11 +1,11 @@
 // name, title and loudness trim. Every cue and loop is stored locally.
 export const tracks = [
-  ['lobby', '开机序曲', 0.81],
-  ['versus', '林间月影', 1.35],
-  ['neon', '霓虹脉冲', 0.91],
-  ['pier', '落日航线', 1],
-  ['ice', '极光回响', 0.9],
-  ['magma', '熔核过载', 0.94],
+  ['lobby', 'introTrack', 0.81],
+  ['versus', 'forestTrack', 1.35],
+  ['neon', 'neonTrack', 0.91],
+  ['pier', 'pierTrack', 1],
+  ['ice', 'iceTrack', 0.9],
+  ['magma', 'magmaTrack', 0.94],
 ]
 export const defaultMix = { music: 72, effects: 90, track: -1 }
 

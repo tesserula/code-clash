@@ -1,3 +1,4 @@
+import { t, language } from './i18n.js'
 import { roster, modes, levels } from './roster.js'
 import { $, keys, copyCanvas } from './menu.js'
 import { portrait } from './fighters.js'
@@ -20,7 +21,11 @@ function pane(app, kind, title, body, actions, footer = false) {
     title +
     '</span>' +
     (kind !== 'result'
-      ? '<button data-cmd="back" class="close" aria-label="关闭">' + icon('close') + '</button>'
+      ? '<button data-cmd="back" class="close" aria-label="' +
+        t('close') +
+        '">' +
+        icon('close') +
+        '</button>'
       : '') +
     '</header><div class="dialogBody">' +
     body +
@@ -54,7 +59,7 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
   const body =
     modes
       .map(
-        ([key, name, detail], i) =>
+        (key, i) =>
           '<button class="choice ' +
           (choose === key ? 'chosen' : '') +
           '" data-cmd="mode" data-key="' +
@@ -63,16 +68,18 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
           '<i>' +
           ['01', '02', '03', '04'][i] +
           '</i><span>' +
-          name +
+          t(key) +
           '</span><small>' +
-          detail +
+          t(key + 'Info') +
           '</small>' +
           (choose === key ? icon('check') : '') +
           '</button>',
       )
       .join('') +
     (choose !== 'versus'
-      ? '<div class="levels"><span>电脑难度</span>' +
+      ? '<div class="levels"><span>' +
+        t('difficulty') +
+        '</span>' +
         levels
           .map(
             (name, i) =>
@@ -81,7 +88,7 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
               '" data-level="' +
               i +
               '">' +
-              name +
+              t(name) +
               '</button>',
           )
           .join('') +
@@ -89,18 +96,24 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
       : '')
   const location =
     choose === 'arcade'
-      ? '<p class="tour">五座擂台依次挑战，每关一局定胜负。</p>'
-      : '<div class="locations"><button type="button" data-cmd="prev" aria-label="上一场地">' +
+      ? '<p class="tour">' + t('tour') + '</p>'
+      : '<div class="locations"><button type="button" data-cmd="prev" aria-label="' +
+        t('prevStage') +
+        '">' +
         icon('left') +
         '</button><canvas id="map" width="144" height="60"></canvas>' +
-        '<div><small>场地　' +
+        '<div><small>' +
+        t('stage') +
+        ' ' +
         (stage + 1) +
         ' / ' +
         stageNames.length +
         '</small><span>' +
-        stageNames[stage] +
+        t(stageNames[stage]) +
         '</span></div>' +
-        '<button type="button" data-cmd="next" aria-label="下一场地">' +
+        '<button type="button" data-cmd="next" aria-label="' +
+        t('nextStage') +
+        '">' +
         icon('right') +
         '</button></div>'
   const keep = (cmd, test) => {
@@ -111,7 +124,7 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
   pane(
     app,
     'modes',
-    '选择模式',
+    t('modes'),
     body + location,
     {
       mode(b) {
@@ -134,7 +147,7 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
         app.applyMode(choose, level, stage)
       },
     },
-    '<button class="primary" data-cmd="apply">确认选择</button>',
+    '<button class="primary" data-cmd="apply">' + t('confirm') + '</button>',
   )
   if ($('map')) {
     const art = document.createElement('canvas')
@@ -147,28 +160,44 @@ export function modesPanel(app, choose = app.mode, level = app.difficulty, stage
 }
 
 const controls = [
-  ['左右移动', ['A', 'D'], ['←', '→']],
-  ['跳跃', ['W'], ['↑']],
-  ['防御', ['S'], ['↓']],
-  ['轻击', ['J'], ['1']],
-  ['重击', ['K'], ['2']],
-  ['专属技能', ['L'], ['3']],
-  ['必杀技', ['I'], ['4']],
+  ['moveBoth', ['A', 'D'], ['←', '→']],
+  ['jump', ['W'], ['↑']],
+  ['guard', ['S'], ['↓']],
+  ['light', ['J'], ['1']],
+  ['heavy', ['K'], ['2']],
+  ['skill', ['L'], ['3']],
+  ['super', ['I'], ['4']],
 ]
 export function helpPanel(app) {
   const fighters = app.match
     ? app.match.players.map((p) => p.ref)
     : app.selection.picks.map((i) => roster[i])
   const body =
-    '<div class="manual"><div class="keyGuide"><div><b>动作</b><b>1P</b><b>2P</b></div>' +
+    '<div class="manual"><div class="keyGuide"><div><b>' +
+    t('action') +
+    '</b><b>1P</b><b>2P</b></div>' +
     controls
-      .map(([name, a, b]) => '<div><span>' + name + '</span>' + keys(a) + keys(b) + '</div>')
+      .map(([name, a, b]) => '<div><span>' + t(name) + '</span>' + keys(a) + keys(b) + '</div>')
       .join('') +
     '</div><div class="notes">' +
-    '<h3>选人</h3><p>点角色名切换我方和对手，再点头像选人。Q / E 翻页，R 随机对阵，B 打开图鉴。</p>' +
-    '<h3>连段与防守</h3><p>命中后按住轻击可打三连，也能接重击或技能。同方向连按两次冲刺。</p>' +
-    '<p>受击前按下防御可弹反。持续格挡会消耗防御值。</p>' +
-    '<h3>能量</h3><p>蓝条充满可用技能。黄条满后按必杀键，1P 也可按空格。</p>' +
+    '<h3>' +
+    t('picking') +
+    '</h3><p>' +
+    t('pickingInfo') +
+    '</p>' +
+    '<h3>' +
+    t('combos') +
+    '</h3><p>' +
+    t('combosInfo') +
+    '</p>' +
+    '<p>' +
+    t('defenseInfo') +
+    '</p>' +
+    '<h3>' +
+    t('meter') +
+    '</h3><p>' +
+    t('meterInfo') +
+    '</p>' +
     '</div></div><div class="moveCards">' +
     fighters
       .map(
@@ -179,14 +208,20 @@ export function helpPanel(app) {
           a.move +
           '</h3><p>' +
           a.tip +
-          '</p><b>必杀　' +
+          '</p><b>' +
+          t('ex') +
+          ' · ' +
           a.superName +
           '</b></section></div>',
       )
       .join('') +
     '</div>' +
-    '<div class="footNote">Esc 暂停　N 选曲　M 静音　F 全屏　H 帮助<br>手柄　A 轻击　B 重击　X 技能　Y 必杀　LB 防御</div>'
-  pane(app, 'help', '操作与出招', body, {})
+    '<div class="footNote">' +
+    t('shortcuts') +
+    '<br>' +
+    t('gamepad') +
+    '</div>'
+  pane(app, 'help', t('controls'), body, {})
   for (const [i, node] of [...$('modal').querySelectorAll('.moveCard i')].entries())
     node.append(copyCanvas(portrait(fighters[i].id, i === 1 ? -1 : 1)))
 }
@@ -194,21 +229,27 @@ export function pausePanel(app) {
   const m = app.match
   const header =
     m.mode === 'arcade'
-      ? '第 ' + m.stageNumber + ' / 5 关'
+      ? t('stageNumber', { n: m.stageNumber })
       : m.practice
-        ? '训练模式'
-        : '第 ' + m.round + ' 回合'
+        ? t('training')
+        : t('round', { n: m.round })
   const items = [
-    ['resume', '继续对战'],
-    ['retry', m.practice ? '重置训练' : '重新对战'],
-    ['help', '操作与出招'],
-    ['audio', '音乐与音效'],
-    ['menu', '返回选人'],
+    ['resume', t('resume')],
+    ['retry', m.practice ? t('resetTraining') : t('retry')],
+    ['help', t('controls')],
+    ['audio', t('audio')],
+    [
+      'language',
+      icon('globe') +
+        (language === 'zh' ? '<span lang="en">English</span>' : '<span lang="zh-CN">中文</span>') +
+        '<kbd>G</kbd>',
+    ],
+    ['menu', t('menu')],
   ]
   pane(
     app,
     'pause',
-    '已暂停',
+    t('paused'),
     '<p class="subheading">' +
       header +
       '</p><div class="stack">' +
@@ -227,6 +268,7 @@ export function pausePanel(app) {
       '</div>',
     {
       resume: () => app.resume(),
+      language: () => app.toggleLanguage(),
       retry: () => app.start(true),
       menu: () => app.goMenu(),
       help: () => app.help(),
@@ -244,24 +286,24 @@ export function resultPanel(app) {
     next = arcade && won && app.stageIndex < 4
   const champion = arcade && won && !next
   const title = champion
-    ? '闯关成功'
+    ? t('champion')
     : arcade
       ? next
-        ? '本关胜利'
-        : '闯关失败'
+        ? t('stageWin')
+        : t('stageLoss')
       : app.mode === 'versus'
-        ? i + 1 + 'P 获胜'
+        ? t('winner', { name: i + 1 + 'P' })
         : won
-          ? '胜 利'
-          : '惜 败'
+          ? t('victory')
+          : t('defeat')
   const hasNext = next ? roster[app.ladder[app.stageIndex + 1]] : null
   const line = champion
-    ? '五关全胜　' + a.ref.name + ' 登顶！'
+    ? t('cleared', { name: a.ref.name })
     : next
-      ? '下一关　VS　' + hasNext.name
+      ? t('nextOpponent', { name: hasNext.name })
       : arcade
-        ? '第 ' + m.stageNumber + ' / 5 关'
-        : a.ref.name + ' 获胜'
+        ? t('stageNumber', { n: m.stageNumber })
+        : t('winner', { name: a.ref.name })
   const body =
     '<div id="scores"><i></i><strong>' +
     m.wins[0] +
@@ -273,9 +315,9 @@ export function resultPanel(app) {
     '</p>' +
     '<div id="stats">' +
     [
-      ['最高连击', 'combo'],
-      ['总伤害', 'damage'],
-      ['完美弹反', 'parries'],
+      [t('combo'), 'combo'],
+      [t('damage'), 'damage'],
+      [t('parries'), 'parries'],
     ]
       .map(
         ([label, key]) =>
@@ -284,8 +326,10 @@ export function resultPanel(app) {
       .join('') +
     '</div>' +
     '<div class="stack"><button data-cmd="next" class="primary">' +
-    (next ? '进入下一关' : champion ? '再次闯关' : arcade ? '再战本关' : '再来一场') +
-    '</button><button data-cmd="menu" class="secondary">返回选人</button></div>'
+    (next ? t('advance') : champion ? t('replay') : arcade ? t('retryStage') : t('rematch')) +
+    '</button><button data-cmd="menu" class="secondary">' +
+    t('menu') +
+    '</button></div>'
   pane(app, 'result', title, body, { next: () => app.rematch(), menu: () => app.goMenu() })
   for (const [k, n] of [...$('modal').querySelectorAll('#scores i')].entries()) {
     n.append(copyCanvas(portrait(m.players[k].ref.id, k ? -1 : 1)))
@@ -312,10 +356,13 @@ export function guidePanel(app) {
     '</div><section id="profile"></section></div>' +
     '<div class="assign">' +
     tags
-      .map((tag, i) => '<button data-cmd="pick" data-side="' + i + '">设为 ' + tag + '</button>')
+      .map(
+        (tag, i) =>
+          '<button data-cmd="pick" data-side="' + i + '">' + t('assign', { side: tag }) + '</button>',
+      )
       .join('') +
     '</div>'
-  pane(app, 'guide', '语言图鉴 · ' + roster.length, body, {
+  pane(app, 'guide', t('guideTitle') + ' · ' + roster.length, body, {
     read(b) {
       app.guidePick(Number(b.dataset.index))
     },
@@ -327,13 +374,13 @@ export function guidePanel(app) {
   })
   const toggle = document.createElement('button')
   toggle.id = 'zoomGuide'
-  toggle.title = '切换全身特写 (Z)'
+  toggle.title = t('zoom')
   const modal = $('modal')
   modal.querySelector('.dialogTitle').insertBefore(toggle, modal.querySelector('.close'))
   app.zoomGuide = (show = !modal.classList.contains('detail'), silent = false) => {
     modal.classList.toggle('detail', show)
     toggle.setAttribute('aria-pressed', show)
-    toggle.innerHTML = icon(show ? 'book' : 'full') + (show ? '全员列表' : '全身特写') + '<kbd>Z</kbd>'
+    toggle.innerHTML = icon(show ? 'book' : 'full') + (show ? t('grid') : t('closeUp')) + '<kbd>Z</kbd>'
     if (!silent) app.sound.play('select', show ? 1.25 : 0.8)
   }
   toggle.onclick = () => app.zoomGuide()
@@ -378,43 +425,49 @@ export function guidePanel(app) {
     bio.style.setProperty('--id', f.color)
     bio.innerHTML =
       '<canvas width="216" height="122" role="img" aria-label="' +
-      f.name +
-      ' 像素立绘"></canvas>' +
-      '<div class="bio"><div class="heroName"><button aria-label="上一位斗士" data-browse="-1">' +
+      t('portrait', { name: f.name }) +
+      '"></canvas>' +
+      '<div class="bio"><div class="heroName"><button aria-label="' +
+      t('prevFighter') +
+      '" data-browse="-1">' +
       icon('left') +
       '</button><h2>' +
       f.name +
-      '</h2><button aria-label="下一位斗士" data-browse="1">' +
+      '</h2><button aria-label="' +
+      t('nextFighter') +
+      '" data-browse="1">' +
       icon('right') +
       '</button></div><small>' +
       f.title +
       '</small><div class="syntax"></div>' +
       '<div class="bars">' +
-      gauge('速度', f.speed) +
-      gauge('力量', f.power) +
-      gauge('耐久', f.life) +
+      gauge(t('speed'), f.speed) +
+      gauge(t('power'), f.power) +
+      gauge(t('life'), f.life) +
       '</div></div>' +
-      '<div class="moves"><button type="button" data-preview="skill" aria-label="演示' +
-      f.move +
+      '<div class="moves"><button type="button" data-preview="skill" aria-label="' +
+      t('preview', { move: f.move }) +
       '"><span><kbd>L</kbd>' +
       f.move +
       '</span><em>' +
       icon('play') +
-      '演示</em></button>' +
+      t('demo') +
+      '</em></button>' +
       '<p>' +
       f.tip +
-      '</p><button type="button" data-preview="ex" aria-label="演示必杀' +
-      f.superName +
+      '</p><button type="button" data-preview="ex" aria-label="' +
+      t('previewSuper', { move: f.superName }) +
       '"><span><kbd>I</kbd>' +
       f.superName +
       '</span><em>' +
       icon('play') +
-      '必杀</em></button></div>'
+      t('ex') +
+      '</em></button></div>'
     bio.style.setProperty('--inked', f.color + '35')
     delete bio.dataset.move
     bio.querySelector('.syntax').textContent = f.code
     const portrait = bio.firstChild
-    portrait.title = '切换全身特写 (Z)'
+    portrait.title = t('zoom')
     app.study = new Study(portrait, f, idx, app.sound)
     let startX = null
     portrait.onpointerdown = (e) => {
@@ -465,13 +518,13 @@ function albumArt(index) {
 export function mixerPanel(app) {
   const { sound } = app
   const levels = [
-    ['music', '背景音乐'],
-    ['effects', '战斗音效'],
+    ['music', t('music')],
+    ['effects', t('effects')],
   ]
   pane(
     app,
     'mixer',
-    '音乐与音效',
+    t('audio'),
     '<div class="console"><div class="master"><span id="playing" aria-live="polite"></span><button data-cmd="mute" id="mute"></button></div>' +
       levels
         .map(
@@ -491,7 +544,9 @@ export function mixerPanel(app) {
             '"></output></label>',
         )
         .join('') +
-      '</div><div class="playMode"><span>选曲 <small> / BGM</small></span><button data-cmd="auto" id="autoMusic">跟随场景</button></div>' +
+      '</div><div class="playMode"><span>' +
+      t('songs') +
+      ' <small> / BGM</small></span><button data-cmd="auto" id="autoMusic"></button></div>' +
       '<div class="records">' +
       tracks
         .map(
@@ -499,13 +554,17 @@ export function mixerPanel(app) {
             '<button data-cmd="song" data-song="' +
             i +
             '"><span>' +
-            name +
+            t(name) +
             '<small>' +
-            (i ? stageNames[i - 1] : '选人大厅') +
+            t(i ? stageNames[i - 1] : 'lobby') +
             '</small></span><b aria-hidden="true"></b></button>',
         )
         .join('') +
-      '</div><div class="mixFoot"><button data-cmd="reset">恢复默认</button><button class="primary" data-cmd="back">完成</button></div>',
+      '</div><div class="mixFoot"><button data-cmd="reset">' +
+      t('reset') +
+      '</button><button class="primary" data-cmd="back">' +
+      t('done') +
+      '</button></div>',
     {
       mute() {
         app.toggleAudio()
@@ -532,11 +591,13 @@ export function mixerPanel(app) {
     const active = enabled && mix.music > 0
     const auto = mix.track === -1
     $('modal').classList.toggle('quiet', !active)
-    $('playing').innerHTML = bars + (active ? tracks[current][1] : enabled ? '音乐音量为 0' : '声音已关闭')
+    $('playing').innerHTML =
+      bars + (active ? t(tracks[current][1]) : enabled ? t('zeroVolume') : t('muted'))
     $('mute').setAttribute('aria-pressed', String(enabled))
-    $('mute').innerHTML = icon(enabled ? 'sound' : 'mute') + (enabled ? '静音' : '开启') + ' <kbd>M</kbd>'
+    $('mute').innerHTML =
+      icon(enabled ? 'sound' : 'mute') + (enabled ? t('mute') : t('unmute')) + ' <kbd>M</kbd>'
     $('autoMusic').setAttribute('aria-pressed', String(auto))
-    $('autoMusic').innerHTML = (auto ? icon('check') : '') + '跟随场景'
+    $('autoMusic').innerHTML = (auto ? icon('check') : '') + t('auto')
     items.forEach((b, i) => {
       b.setAttribute('aria-pressed', String(i === mix.track))
       b.classList.toggle('playing', i === current)

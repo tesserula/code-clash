@@ -7,6 +7,7 @@
 @font-face {
   font-family: Pixel;
   src: url('/*HAN*/') format('woff2');
+  unicode-range: U+0100-218F, U+2194-FFFF;
   font-display: swap;
 }
 :root {
@@ -2700,5 +2701,162 @@ kbd {
   }
   .mixer .mixFoot {
     padding-top: 0.42em;
+  }
+}
+
+/* Language controls use the same pixel frame as the other tools. */
+#title b {
+  font-weight: 400;
+}
+#language {
+  gap: 2.1em;
+  padding: 0 4em;
+  color: #e2ffde;
+}
+#language svg {
+  width: 8em;
+  height: 8em;
+  color: #8cf8cb;
+}
+#language span {
+  font-size: 8em;
+  white-space: nowrap;
+}
+#language:hover,
+#language:focus-visible {
+  color: var(--lime);
+}
+.pause [data-cmd='language'] {
+  gap: 0.5em;
+}
+.pause [data-cmd='language'] svg {
+  height: 1em;
+  width: 1em;
+  color: #8cf8cb;
+}
+.pause [data-cmd='language'] kbd {
+  font-size: 0.8em;
+}
+html:lang(en) #title span {
+  letter-spacing: 0.13em;
+  padding-left: 0.13em;
+  gap: 0.75em;
+  font-size: 8em;
+}
+html:lang(en) #title i {
+  width: 2.5em;
+}
+html:lang(en) #modal-title {
+  letter-spacing: 0.035em;
+}
+html:lang(en) #start span {
+  letter-spacing: 0.04em;
+}
+html:lang(en) .keyline {
+  gap: 4.5em;
+}
+html:lang(en) .pad button span {
+  font-size: 0.308em;
+  white-space: nowrap;
+}
+html:lang(en) .pad [data-act='left'] span,
+html:lang(en) .pad [data-act='right'] span,
+html:lang(en) .pad [data-act='super'] span {
+  font-size: 0.42em;
+}
+html:lang(en) .guide .bars span {
+  min-width: 3.1em;
+  text-align: left;
+}
+html:lang(en) .choice small {
+  text-align: left;
+}
+html:lang(en) .locations {
+  column-gap: 0.55em;
+}
+html:lang(en) .locations span {
+  font-size: 0.92em;
+}
+@media (max-aspect-ratio: 3/2) {
+  #language svg {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 112/100), (orientation: landscape) and (max-height: 560px) {
+  #language span {
+    font-size: 10em;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  html:lang(en) #modal.guide #modal-title {
+    font-size: 1.08em;
+    letter-spacing: 0;
+  }
+  html:lang(en) #modal.guide .dialogTitle {
+    padding-left: 0.68em;
+    padding-right: 0.68em;
+  }
+}
+
+/* Reserve space for stage and song names as well as the playback indicator. */
+html:lang(en) .records canvas {
+  width: 33%;
+}
+html:lang(en) .records span {
+  font-size: 0.93em;
+}
+html:lang(en) .records button {
+  gap: 0.5em;
+}
+@media (max-width: 550px), (orientation: landscape) and (max-height: 510px) {
+  html:lang(en) .records canvas {
+    width: 28%;
+  }
+  html:lang(en) .records button {
+    min-height: 3.4em;
+    gap: 0.4em;
+  }
+  html:lang(en) .records span {
+    font-size: 0.9em;
+  }
+  html:lang(en) .master span {
+    font-size: 0.99em;
+    text-align: left;
+  }
+  html:lang(en) .master kbd {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  html:lang(en) .mixer .dialogBody {
+    grid-template-columns: 0.91fr 1.2fr;
+  }
+  html:lang(en) .mixer .console {
+    padding-inline: 0.53em;
+  }
+}
+@media (max-height: 395px) and (orientation: landscape) {
+  #modal.pause {
+    width: min(29em, 92vw);
+  }
+  .pause .stack {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pause .stack button {
+    min-height: 2.5em;
+    letter-spacing: 0.04em;
+  }
+}
+@media (min-aspect-ratio: 112/100) and (max-aspect-ratio: 3/2) {
+  #guide span {
+    display: none;
+  }
+  #guide {
+    padding: 0;
+  }
+}
+@media (min-width: 551px) and (min-height: 511px) {
+  html:lang(en) #modal.mixer {
+    font-size: clamp(16px, min(2.67vh, 2.94vw), 29px);
   }
 }

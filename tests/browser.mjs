@@ -23,7 +23,11 @@ function observe(page, label) {
   })
 }
 async function offline(browser, name) {
-  const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, offline: true })
+  const p = await browser.newPage({
+    locale: 'zh-CN',
+    viewport: { width: 1280, height: 720 },
+    offline: true,
+  })
   observe(p, name)
   const requests = []
   p.on('request', (r) => {
@@ -93,7 +97,7 @@ async function offline(browser, name) {
 }
 
 async function debugPage(browser, options = {}) {
-  const p = await browser.newPage(options)
+  const p = await browser.newPage({ locale: 'zh-CN', ...options })
   observe(p, 'interactive')
   await p.addInitScript(() => {
     let seed = 443232
@@ -114,8 +118,8 @@ async function debugPage(browser, options = {}) {
   return p
 }
 
-async function layout(browser) {
-  const p = await debugPage(browser)
+async function layout(browser, locale) {
+  const p = await debugPage(browser, { locale })
   const sizes = [
     [320, 480],
     [320, 568],
@@ -172,11 +176,11 @@ async function layout(browser) {
   }
   await p.close()
   assert.deepEqual(faults, [])
-  console.log('✓ responsive selection • ' + sizes.length + ' viewport sizes')
+  console.log('✓ responsive selection • ' + locale + ' • ' + sizes.length + ' viewport sizes')
 }
 
-async function guideLayout(browser) {
-  const p = await debugPage(browser)
+async function guideLayout(browser, locale) {
+  const p = await debugPage(browser, { locale })
   await p.keyboard.press('b')
   const sizes = [
     [320, 480],
@@ -236,7 +240,9 @@ async function guideLayout(browser) {
   await p.keyboard.press('2')
   assert.equal(await p.evaluate(() => game.selection.picks[1]), 6)
   await p.close()
-  console.log('✓ guide • all 24 fighters, ' + sizes.length + ' screen sizes, both sides selectable')
+  console.log(
+    '✓ guide • ' + locale + ' • all 24 fighters, ' + sizes.length + ' screen sizes, both sides selectable',
+  )
 }
 
 async function quickCombo(browser) {
@@ -475,8 +481,10 @@ for (const name of (process.env.ENGINES || 'chromium,firefox,webkit').split(',')
   try {
     await offline(browser, name)
     if (name === 'chromium') {
-      await layout(browser)
-      await guideLayout(browser)
+      for (const locale of ['en-US', 'zh-CN']) {
+        await layout(browser, locale)
+        await guideLayout(browser, locale)
+      }
       await showcase(browser)
       await audioTest(browser)
       await parallax(browser)

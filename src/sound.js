@@ -81,6 +81,11 @@ export class Sound {
     this.sync()
   }
   async decode(uri) {
+    if (!uri.startsWith('data:')) {
+      const response = await fetch(uri)
+      if (!response.ok) throw new Error('Audio request failed (' + response.status + ')')
+      return this.ctx.decodeAudioData(await response.arrayBuffer())
+    }
     const raw = atob(uri.slice(uri.indexOf(',') + 1)),
       buf = new Uint8Array(raw.length)
     for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i)
@@ -167,7 +172,11 @@ export class Sound {
   play(name, rate = 1, level = 1, pan = 0, delay = 0) {
     if (!this.enabled || !this.mix.effects || !cues[name]) return
     if (!this.banks) {
-      this.banksReady?.then(() => this.play(name, rate, level, pan, delay))
+      const started = performance.now()
+      this.banksReady?.then(() => {
+        // Don't replay a whole exchange at once after a slow network request.
+        if (performance.now() - started < 250) this.play(name, rate, level, pan, delay)
+      })
       return
     }
     const [offset, duration, gain, speed, bank = 0] = cues[name]
