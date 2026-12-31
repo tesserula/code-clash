@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/audio"
+
+import {
+  "tesserula/code_clash/engine",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type MediaStream
+
+type Sound
+pub fn Sound::battle(Self, Bool, Bool, Int32) -> Unit
+pub fn Sound::capture(Self) -> Unit
+pub fn Sound::configure(Self, Bool, Int32, Int32, Int32) -> Unit
+pub fn Sound::current(Self) -> Int32
+pub fn Sound::event(Self, @engine.Event, strength? : Double) -> Unit
+pub fn Sound::export_mix(Self, Int32, (String) -> Unit) -> Unit
+pub fn Sound::new(Bool, Int32, Int32, Int32) -> Self
+pub fn Sound::play(Self, String, rate? : Double, level? : Double, pan? : Double, delay? : Double) -> Unit
+pub fn Sound::recording_stream(Self) -> MediaStream?
+pub fn Sound::suspend(Self) -> Unit
+pub fn Sound::timestamp(Self, Int32, Bool) -> Unit
+pub fn Sound::unlock(Self) -> Unit
+
+// Type aliases
+
+// Traits

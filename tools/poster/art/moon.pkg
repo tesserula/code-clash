@@ -1,0 +1,7 @@
+import {
+  "tesserula/code_clash/engine",
+  "tesserula/code_clash/ui",
+  "tesserula/code_clash/scenery",
+}
+
+pkgtype(kind: "executable")

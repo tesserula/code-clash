@@ -1,0 +1,95 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/ui"
+
+// Values
+pub fn bio(Int32) -> Bio
+
+pub fn icon(String) -> String
+
+pub fn keys(Array[String]) -> String
+
+pub fn language() -> String
+
+pub fn resolve_language(String, String, Array[String]) -> String
+
+pub fn set_language(String) -> Unit
+
+pub fn t(String) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct Bio {
+  title : String
+  special : String
+  super_name : String
+  tip : String
+}
+
+#external
+pub type Element
+
+pub(all) struct Hooks {
+  action : (String) -> Unit
+  cue : (String, Double) -> Unit
+  portrait : (Int32, Int32, Bool) -> Element
+  bitmap : (String, String, String) -> Element
+  logo : (Bool) -> Element
+  cover : (Int32, Bool) -> Element
+}
+
+pub(all) struct Menu {
+  hooks : Hooks
+  picks : Array[Int32]
+  anim : Array[Double]
+  mut side : Int32
+  mut page : Int32
+  mut mode : String
+  mut stage : Int32
+  mut difficulty : Int32
+  mut panel : String
+  mut guide_index : Int32
+  mut detail : Bool
+  mut in_match : Bool
+  mut opponent : Int32
+  mut stage_index : Int32
+  mut round : Int32
+  mut battle_stage : Int32
+  mut time : Double
+  mut enabled : Bool
+  mut track : Int32
+  mut music : Int32
+  mut effects : Int32
+  mut toast_timer : Int32
+  mut keyboard : Bool
+}
+pub fn Menu::adjust_slider(Self, Int32) -> Bool
+pub fn Menu::back(Self) -> Unit
+pub fn Menu::cycle(Self, Int32, Int32) -> Unit
+pub fn Menu::fullscreen_label(Self) -> Unit
+pub fn Menu::guide(Self) -> Unit
+pub fn Menu::guide_pick(Self, Int32, silent? : Bool) -> Unit
+pub fn Menu::help(Self) -> Unit
+pub fn Menu::hide(Self) -> Unit
+pub fn Menu::key(Self, String) -> Bool
+pub fn Menu::localize(Self) -> Unit
+pub fn Menu::mixer(Self) -> Unit
+pub fn Menu::modal_enter(Self) -> Unit
+pub fn Menu::modal_step(Self, Int32) -> Unit
+pub fn Menu::modes(Self) -> Unit
+pub fn Menu::mount(Self) -> Unit
+pub fn Menu::new(Hooks) -> Self
+pub fn Menu::pause(Self) -> Unit
+pub fn Menu::pick(Self, Int32, Int32) -> Unit
+pub fn Menu::random(Self) -> Unit
+pub fn Menu::refresh(Self) -> Unit
+pub fn Menu::refresh_mixer(Self) -> Unit
+pub fn Menu::result(Self, Int32, Array[Int32], Array[Int32], Array[Int32], Array[Int32], Int32) -> Unit
+pub fn Menu::toast(Self, String) -> Unit
+pub fn Menu::toggle_audio(Self) -> Unit
+pub fn Menu::turn(Self, Int32) -> Unit
+pub fn Menu::zoom_guide(Self) -> Unit
+
+// Type aliases
+
+// Traits

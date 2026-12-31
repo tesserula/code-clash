@@ -105,19 +105,25 @@
 
 ## 修改游戏
 
-只玩游戏无需安装任何工具。开发使用 Node.js 和 npm，推荐 Node.js 22 或更新版本。第一次在解压后的目录执行 `npm ci`，随后可使用以下命令。
+游戏、工具和测试都用 [MoonBit](https://www.moonbitlang.com/) 编写。浏览器版由 MoonBit 编译为 JavaScript，通过少量[外部函数绑定](https://docs.moonbitlang.com/en/latest/language/ffi.html) 调用 Canvas、Web Audio 和浏览器事件接口。HTML 模板和样式表保留在 `src/`。根目录的 `index.html` 是构建产物，双击就能玩。
+
+开发时请安装 [MoonBit 工具链](https://www.moonbitlang.com/download/) 和 Node.js 22 或更新版本。在支持 POSIX 的终端中进入项目根目录，先运行 `npm ci`，再运行 `npm start`。脚本会从 `~/.moon/bin` 和 PATH 查找 `moon`。只修改战斗规则时，可直接运行 `moon test engine --target wasm-gc`，无需安装 npm 依赖。
 
 | 命令 | 用途 |
 | --- | --- |
 | `npm start` | 在本机启动开发版，浏览器访问 http://127.0.0.1:4764/ ，修改后刷新。 |
 | `npm run build` | 将源码和资源打包为单文件 `index.html`。 |
 | `npm run build:pages` | 将静态网站输出到 `dist/`，字体和配乐按需加载。 |
-| `npm test` | 运行双语文案、战斗规则、24 种技能和 576 组对阵测试。 |
+| `npm test` | 对所有包执行严格类型检查，测试输入、音频、双语文案、576 组对阵和 1,728 局固定随机种子的电脑对战。 |
+| `npm run test:browser` | 在断网环境中测试当前离线版。 |
 | `npm run test:pages` | 用 Chrome 在本地模拟 Pages 子路径，检查资源、语言链接、切换和实战。 |
 | `npm run balance -- 16 1` | 让所有不同角色交换左右站位，每种站位对打 16 局，统计胜率。第二个参数 0、1、2 分别对应三档难度。结果仅反映电脑对局。 |
 | `npm run verify` | 重建游戏并执行战斗与浏览器测试。需要 Chrome，可用 `CHROME_PATH` 指定可执行文件。已安装对应 Playwright 引擎时，也会测试 Firefox 和 WebKit。 |
 | `npm run screenshots` | 用 Chrome 按预录操作生成选人、图鉴、试招和实战截图。 |
 | `npm run poster` | 从游戏画布导出全员图 `preview/roster.png` 和场景图 `preview/arenas.png`。需要 Chrome。 |
+| `npm run gallery` | 将菜单、命中效果、触控、场景和 24 招技能截图保存到 `.cache/gallery/`。 |
+| `npm run atlas -- idle punch` | 导出指定动作的精灵图。用 `npm run proof -- rust moonbit` 查看两名斗士的绘制效果。 |
+| `npm run capture -- 390x844 1280x720` | 按指定窗口尺寸截取离线版画面。 |
 | `npm run record` | 用预录的按键驱动游戏，在 `preview/` 生成 60 帧实机视频和截图。用 Web Audio 重放相同的声音事件。需要 Chrome 及带 libx264、AAC 的 FFmpeg。 |
 | `npm run bundle` | 重新构建，收集离线游戏、说明、素材、源码、测试和现有预览，生成 ZIP。需要 zip 和 unzip。 |
 
@@ -125,10 +131,13 @@
 
 ## 发布到 GitHub Pages
 
-每次推送到 `main`，[发布工作流](.github/workflows/pages.yml) 会安装锁定版本的依赖、执行单元测试、构建并部署 `dist/`。只发布游戏页面、字体和音频。复制项目自行部署时，在仓库的 **Settings → Pages** 中将发布来源设为 **GitHub Actions**。可用 `PAGES_URL=https://tesserula.github.io/code-clash/ node tests/pages.mjs` 验证公开网站。修改代码后，提交前先运行 `npm run verify`，同步更新单文件离线版。
+每次推送到 `main`，[发布工作流](.github/workflows/pages.yml) 会配置 MoonBit、安装锁定版本的 npm 依赖、执行测试、构建并部署 `dist/`。只发布游戏页面、字体和音频。复制项目自行部署时，在仓库的 **Settings → Pages** 中将发布来源设为 **GitHub Actions**。可用 `PAGES_URL=https://tesserula.github.io/code-clash/ npm run test:pages` 验证公开网站。修改代码后，提交前先运行 `npm run verify`，同步更新单文件离线版。
 
 ## 项目结构与素材
 
-界面翻译、语言回退规则在 `src/i18n.js`，角色数值、招式和双语介绍在 `src/roster.js`。判定与 60 Hz 模拟在 `src/combat.js`、`src/skills.js`。人物绘制由 `src/fighters.js` 和 `src/beasts.js` 组织。装备、衣饰与面部细节在 `armory.js`、`outfits.js` 和 `signatures.js`。图鉴试招使用 `study.js`。场地和景深在 `landscape.js`、`stages.js` 和 `depth.js`。命中反馈在 `effects.js`、`impulse.js` 和 `battle-view.js`。音频素材放在 `assets/`，由 `sound.js` 和 `cues.js` 调度。线上版是静态网站，离线版不需要服务器。
+- [engine](engine/) 负责 60 Hz 战斗模拟、电脑决策、命中判定和技能。角色数值见 [roster.mbt](engine/roster.mbt)。
+- [game/client](game/client/) 是玩家版入口。[game](game/) 负责输入、角色绘制、镜头、命中反馈和战斗界面。[图鉴试招](game/study.mbt) 与实战共用同一套判定。
+- [ui](ui/) 包含菜单、双语文案和[角色介绍](ui/profiles.mbt)。[scenery](scenery/) 绘制五座擂台，[audio](audio/) 调度和混合 `assets/` 中的配乐与音效。
+- [tools](tools/) 包含本地服务器、打包、平衡性模拟和媒体导出工具。[录制入口](tools/studio/) 单独编译，玩家版不含录制控制接口。[qa](qa/) 通过 Playwright 验证离线版和线上版。
 
 像素画按参考图风格用 Canvas 绘制。配乐与音效由 Sound 为本游戏生成。界面使用 TakWolf 的 Fusion Pixel Font，遵循 SIL Open Font License 1.1，详见 [字体许可](assets/Fusion-Pixel-LICENSE.txt)。

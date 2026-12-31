@@ -1,0 +1,8 @@
+import {
+  "tesserula/code_clash/scenery",
+  "tesserula/code_clash/ui",
+  "tesserula/code_clash/engine",
+  "tesserula/code_clash/audio",
+  "moonbitlang/core/math",
+  "moonbitlang/core/json",
+}

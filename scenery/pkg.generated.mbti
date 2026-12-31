@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/scenery"
+
+// Values
+pub fn disk(Context, Double, Double, Double, String, ratio? : Double) -> Unit
+
+pub fn draw(Context, Double, Int32, Int32, Bool, pan? : Double, offset? : Double, raise_y? : Double, zoom? : Double, push? : Double, sx? : Double, sy? : Double, still? : Bool) -> Unit
+
+pub fn foreground(Context, Double, Int32, Int32, Bool, pan? : Double, offset? : Double, raise_y? : Double, zoom? : Double, push? : Double, sx? : Double, sy? : Double, still? : Bool) -> Unit
+
+pub fn polygon(Context, Array[Double], String) -> Unit
+
+pub fn seeded(Double) -> () -> Double
+
+pub fn shadow(Context, Double, Double, r? : Double, dist? : Double) -> Unit
+
+pub fn spark(Context, Double, Double, Double, String, Bool) -> Unit
+
+// Errors
+
+// Types and methods
+#external
+pub type Context
+
+// Type aliases
+
+// Traits

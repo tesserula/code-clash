@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/qa/driver"
+
+// Values
+pub fn exists(String) -> Bool
+
+pub async fn installed(String) -> Bool
+
+pub async fn launch(engine? : String) -> Browser
+
+// Errors
+
+// Types and methods
+#external
+pub type Browser
+pub async fn Browser::close(Self) -> Unit
+pub async fn Browser::new_page(Self, locale? : String, width? : Int32, height? : Int32, touch? : Bool, offline? : Bool) -> Page
+
+#external
+pub type Page
+pub async fn Page::add_module(Self, String) -> Unit
+pub async fn Page::advance(Self, Int32, step_ms? : Int32) -> Unit
+pub async fn Page::attr(Self, String, String) -> String
+pub async fn Page::canvas_png(Self, String) -> String
+pub async fn Page::click(Self, String) -> Unit
+pub async fn Page::close(Self) -> Unit
+pub async fn Page::count(Self, String) -> Int32
+pub async fn Page::down(Self, String) -> Unit
+pub async fn Page::focus(Self, String) -> Unit
+pub async fn Page::go(Self, String) -> Unit
+pub async fn Page::has_font(Self, String, String) -> Bool
+pub async fn Page::hidden(Self, String) -> Unit
+pub async fn Page::manual_clock(Self) -> Unit
+pub async fn Page::observe_audio(Self, (String) -> Unit, (String) -> Unit) -> Unit
+pub fn Page::on_error(Self, (String) -> Unit) -> Unit
+pub fn Page::on_request(Self, (String) -> Unit) -> Unit
+pub fn Page::on_response(Self, (String, Int32) -> Unit) -> Unit
+pub async fn Page::press(Self, String) -> Unit
+pub async fn Page::ready_fonts(Self) -> Unit
+pub async fn Page::resize(Self, Int32, Int32) -> Unit
+pub async fn Page::screenshot(Self, String) -> Unit
+pub async fn Page::serve_pages(Self, String) -> Unit
+pub async fn Page::swipe_left(Self, String) -> Unit
+pub async fn Page::tap(Self, String) -> Unit
+pub async fn Page::text(Self, String) -> String
+pub fn Page::timeout(Self, Int32) -> Unit
+pub async fn Page::touch_chord(Self, String, String) -> Unit
+pub async fn Page::up(Self, String) -> Unit
+pub fn Page::url(Self) -> String
+pub async fn Page::visible(Self, String) -> Unit
+pub async fn Page::wait(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits

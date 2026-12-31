@@ -1,0 +1,5 @@
+import {
+  "tesserula/code_clash/game",
+}
+
+pkgtype(kind: "executable")

@@ -103,19 +103,25 @@ The scenery moves in layers as fighters jump and move. Hits, blocks, parries, gu
 
 ## Development
 
-The game runs in your browser without installation. To work on the source, use Node.js 22 or newer and run `npm ci` in the project folder.
+The game, tools and tests are written in [MoonBit](https://www.moonbitlang.com/). The browser build compiles MoonBit to JavaScript. Small [foreign function bindings](https://docs.moonbitlang.com/en/latest/language/ffi.html) connect it to Canvas, Web Audio and browser events. The HTML template and stylesheet live in `src/`. The root `index.html` is generated and can be opened directly.
+
+For development, install the [MoonBit toolchain](https://www.moonbitlang.com/download/) and Node.js 22 or later. In a POSIX shell, run `npm ci` from the project root, then `npm start`. The npm scripts look for `moon` in `~/.moon/bin` and on your PATH. To work on combat without installing Node packages, run `moon test engine --target wasm-gc`.
 
 | Command | Purpose |
 | --- | --- |
 | `npm start` | Start the development build at http://127.0.0.1:4764/ and refresh after edits. |
 | `npm run build` | Rebuild the self-contained offline `index.html`. |
 | `npm run build:pages` | Build the static site in `dist/` with separately loaded fonts and audio. |
-| `npm test` | Check translations, combat, 24 specials and 576 matchups. |
+| `npm test` | Type-check all packages with warnings as errors. Test input, audio, translations, all 576 matchups and 1,728 seeded CPU battles. |
+| `npm run test:browser` | Test the current offline file with the network disabled. |
 | `npm run test:pages` | Test the production game in Chrome under a local Pages-style subdirectory. |
 | `npm run balance -- 16 1` | Simulate 16 fights per side for every distinct pair at CPU level 1. Levels range from 0 to 2. Results describe CPU play only. |
 | `npm run verify` | Rebuild both editions and run unit and browser tests. Requires Chrome. Set `CHROME_PATH` to override the executable. Playwright Firefox and WebKit are also tested if installed. |
 | `npm run screenshots` | Replay scripted inputs in Chrome to capture the menu, guide, preview and battle. |
 | `npm run poster` | Use Chrome to render the full roster and arena posters from the game. |
+| `npm run gallery` | Capture menus, hits, touch controls, stages and all 24 specials in `.cache/gallery/`. |
+| `npm run atlas -- idle punch` | Export sprite sheets for selected poses. Use `npm run proof -- rust moonbit` to inspect a pair of fighters. |
+| `npm run capture -- 390x844 1280x720` | Capture the offline game at specific viewport sizes. |
 | `npm run record` | Render a 60 fps gameplay video with synchronized Web Audio. Requires Chrome and FFmpeg with libx264 and AAC. |
 | `npm run bundle` | Build the offline file and package it with documentation, sources, tests, assets and previews. Requires zip and unzip. |
 
@@ -123,12 +129,13 @@ Preview tools and CPU statistics default to Chinese. Set `GAME_LANG=en` to use E
 
 ## GitHub Pages
 
-Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml), which installs locked dependencies, runs unit tests and publishes the contents of `dist/`. The site contains just the game page, fonts and audio. For a fork, select **GitHub Actions** under **Settings → Pages**. Run `PAGES_URL=https://tesserula.github.io/code-clash/ node tests/pages.mjs` to check the live game. Run `npm run verify` before committing changes to keep the standalone file up to date.
+Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml), which sets up MoonBit, installs locked npm dependencies, runs tests and publishes the contents of `dist/`. The site contains just the game page, fonts and audio. For a fork, select **GitHub Actions** under **Settings → Pages**. Run `PAGES_URL=https://tesserula.github.io/code-clash/ npm run test:pages` to check the live game. Run `npm run verify` before committing changes to keep the standalone file up to date.
 
 ## Source and credits
 
-- `src/i18n.js` holds the interface strings and language selection rules. `src/roster.js` contains fighter stats and bilingual bios.
-- `combat.js` and `skills.js` run the 60 Hz simulation. `fighters.js` and `beasts.js` draw fighters, with details in `armory.js`, `outfits.js` and `signatures.js`. `study.js` runs move previews.
-- `landscape.js`, `stages.js` and `depth.js` draw the arenas. `effects.js`, `impulse.js` and `battle-view.js` handle hit feedback. `sound.js` and `cues.js` play the clips in `assets/`.
+- [engine](engine/) runs the 60 Hz simulation, CPU decisions, hit detection and skills. Edit [roster.mbt](engine/roster.mbt) to tune a fighter.
+- [game/client](game/client/) starts the browser game. [game](game/) handles input, procedural sprites, the camera, hit effects and HUD. [study.mbt](game/study.mbt) uses the same match engine for move previews.
+- [ui](ui/) contains menus, both languages and [fighter bios](ui/profiles.mbt). [scenery](scenery/) draws the five arenas and [audio](audio/) mixes the tracks and effects in `assets/`.
+- [tools](tools/) contains the server, packager, balance simulator and media exporters. The [studio entry point](tools/studio/) keeps recording controls out of player builds. [qa](qa/) tests both releases with Playwright.
 
 The pixel art is drawn on Canvas. Sound generated the music and effects for this game. The interface uses TakWolf's Fusion Pixel Font under the [SIL Open Font License 1.1](assets/Fusion-Pixel-LICENSE.txt).

@@ -1,0 +1,230 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tesserula/code_clash/engine"
+
+// Values
+pub const ARENA_WIDTH : Double = 480.0
+
+pub const GUARD : Int32 = 8
+
+pub const HEAVY : Int32 = 32
+
+pub const JUMP : Int32 = 4
+
+pub const LEFT : Int32 = 1
+
+pub const LIGHT : Int32 = 16
+
+pub const RIGHT : Int32 = 2
+
+pub const ROUND_FRAMES : Int32 = 3600
+
+pub const SKILL : Int32 = 64
+
+pub const SUPER : Int32 = 128
+
+pub fn ability(String, Bool) -> Move
+
+pub fn animation(Player, Match) -> String
+
+pub fn is_melee(String) -> Bool
+
+pub let roster : Array[Fighter]
+
+pub fn seeded(Int32) -> () -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct Bolt {
+  owner : Int32
+  ex : Bool
+  style : String
+  mut x : Double
+  mut y : Double
+  mut vx : Double
+  mut vy : Double
+  ay : Double
+  dir : Int32
+  mut age : Int32
+  mut delay : Int32
+  ttl : Int32
+  r : Double
+  h : Double
+  mut power : Double
+  lift : Double
+  pierce : Bool
+  mut can_hit : Int32
+  mut tag : Int32
+  mut returning : Bool
+  source : Double
+}
+
+pub(all) struct Bot {
+  mut mask : Int32
+  mut think : Int32
+  mut wait : Int32
+}
+
+pub(all) struct Event {
+  name : String
+  side : Int32
+  x : Double
+  y : Double
+  dir : Int32
+  kind : String
+  style : String
+  reason : String
+  speed : Double
+  slam : Bool
+  ex : Bool
+  armor : Bool
+  projectile : Bool
+  skill : Bool
+  light : Bool
+  finisher : Bool
+  lift : Double
+  damage : Int32
+  combo : Int32
+  seconds : Int32
+}
+
+pub(all) struct Fighter {
+  id : String
+  name : String
+  short : String
+  color : String
+  style : String
+  code : String
+  speed : Double
+  power : Double
+  life : Double
+}
+
+pub(all) struct Hit {
+  damage : Double
+  lift : Double
+  knock : Double
+  stun : Int32
+  skill : Bool
+  ex : Bool
+  dir : Int32
+  light : Bool
+  attack : Move?
+  projectile : Bool
+}
+
+pub(all) struct Match {
+  mode : String
+  practice : Bool
+  goal : Int32
+  mut dummy : Int32
+  level : Int32
+  random : () -> Double
+  picks : Array[Int32]
+  wins : Array[Int32]
+  stats : Array[Stats]
+  mut round : Int32
+  mut frame : Int32
+  mut events : Array[Event]
+  mut players : Array[Player]
+  mut bolts : Array[Bolt]
+  contacts : Array[(Player, Player, Hit)]
+  mut left : Int32
+  mut freeze : Int32
+  mut end_frame : Int32
+  mut winner : Int32
+  mut reason : String
+  mut phase : String
+  mut countdown : Int32
+  mut charge : Int32
+  mut charge_time : Int32
+  mut stage : Int32
+  mut stage_number : Int32
+  mut training_target : Bool
+}
+pub fn Match::ai(Self, Player, Player) -> Int32
+pub fn Match::drain(Self) -> Array[Event]
+pub fn Match::new(Int32, Int32, String, Int32, skip_intro? : Bool, random? : () -> Double) -> Self
+pub fn Match::skip_intro(Self) -> Unit
+pub fn Match::tick(Self, Int32, Int32) -> Unit
+
+pub(all) struct Move {
+  kind : String
+  style : String
+  ultimate : Bool
+  start : Int32
+  active : Int32
+  total : Int32
+  reach : Double
+  power : Double
+  lift : Double
+  drive : Double
+  cool : Int32
+  pursuit : Bool
+  mut f : Int32
+  mut hit : Bool
+  mut struck : Bool
+  mut count : Int32
+  mut hit_frame : Int32
+}
+
+pub(all) struct Player {
+  id : Int32
+  side : Int32
+  mut x : Double
+  mut y : Double
+  mut vx : Double
+  mut vy : Double
+  mut dir : Int32
+  max : Int32
+  mut hp : Int32
+  mut damage_bar : Double
+  mut meter : Double
+  mut cool : Int32
+  mut cool_max : Int32
+  mut grit : Double
+  mut attack : Move?
+  mut stun : Int32
+  mut blockstun : Int32
+  mut parry : Int32
+  mut parry_cool : Int32
+  mut inv : Int32
+  mut guarding : Bool
+  mut flash : Int32
+  mut armor : Int32
+  mut walk : Int32
+  mut dash : Int32
+  mut dash_cool : Int32
+  mut last_tap : Int32
+  mut last_dir : Int32
+  mut chain : Int32
+  mut chain_time : Int32
+  mut combo : Int32
+  mut combo_time : Int32
+  mut combo_damage : Int32
+  mut hit_ago : Int32
+  mut down : Int32
+  mut previous : Int32
+  mut buffer : Int32
+  mut buf_time : Int32
+  mut air_act : Bool
+  mut riposte : Int32
+  mut launched : Bool
+  mut wall : Bool
+  mut finish_move : Move?
+  mut finish_pose : String
+  bot : Bot
+}
+
+pub(all) struct Stats {
+  mut hits : Int32
+  mut damage : Int32
+  mut combo : Int32
+  mut parries : Int32
+  mut supers : Int32
+  mut blocks : Int32
+}
+
+// Type aliases
+
+// Traits
