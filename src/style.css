@@ -96,7 +96,8 @@ svg {
   clip-path: inset(50%);
   overflow: hidden;
 }
-button {
+button,
+.block {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -116,7 +117,8 @@ button:disabled {
 button:focus-visible {
   outline: 3px solid #fffad4;
 }
-button:active:not(:disabled) {
+button:active:not(:disabled),
+#github:active {
   translate: 0 2px;
 }
 .top {
@@ -166,6 +168,30 @@ button:active:not(:disabled) {
 .block:hover:before,
 .block:focus-visible:before {
   background: #114836;
+}
+#github {
+  position: absolute;
+  right: max(10em, env(safe-area-inset-right));
+  top: 91.3%;
+  transform: translateY(-50%);
+  text-decoration: none;
+  gap: 2.5em;
+  padding: 0 5em;
+  height: 19em;
+}
+#github span {
+  font-size: 9em;
+  letter-spacing: 0.04em;
+}
+#github svg:first-child {
+  width: 10em;
+  height: 10em;
+  color: #ffe271;
+}
+#github svg:last-child {
+  width: 6em;
+  height: 6em;
+  color: #8cf8cb;
 }
 .square svg {
   height: 8em;
@@ -663,8 +689,12 @@ kbd {
   grid-template-columns: repeat(4, 40em);
   gap: 5em;
 }
-.vertical #pages {
-  top: 85%;
+.vertical #pages,
+.vertical #github {
+  top: 85.2%;
+}
+.vertical #github {
+  height: min(22em, 4.6%);
 }
 .vertical #pages button {
   width: 18em;
@@ -718,13 +748,17 @@ kbd {
 .compact #picker {
   top: 69.9%;
 }
-.compact #pages {
-  top: 83.4%;
+.compact #pages,
+.compact #github {
+  top: 84.3%;
 }
 .compact .actions {
   top: min(91%, calc(100% - 18em - env(safe-area-inset-bottom)));
 }
 @media (orientation: landscape) and (max-height: 560px) {
+  #github {
+    height: 22em;
+  }
   .top .block {
     height: 22em;
     min-width: 22em;
@@ -2783,6 +2817,7 @@ html:lang(en) .locations span {
   }
 }
 @media (max-aspect-ratio: 112/100), (orientation: landscape) and (max-height: 560px) {
+  #github span,
   #language span {
     font-size: 10em;
   }

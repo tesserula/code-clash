@@ -55,6 +55,7 @@ pub fn Menu::mount(self : Menu) -> Unit {
   by_id("sound").on_click(fn() { self.mixer() })
   by_id("full").on_click(fn() { self.emit("fullscreen") })
   by_id("language").on_click(fn() { self.toggle_language() })
+  by_id("github").html(icon("star") + "<span>GitHub</span>" + icon("external"))
   by_id("pause").html(icon("pause"))
   by_id("pause").on_click(fn() { self.pause() })
   by_id("curtain").on("click", fn(event) {

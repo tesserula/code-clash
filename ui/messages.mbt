@@ -14,6 +14,9 @@ let messages : Map[String, (String, String)] = {
   "guide": ("图鉴", "Guide"),
   "guideTitle": ("语言图鉴", "Fighter Guide"),
   "guideHint": ("语言图鉴 (B)", "Fighter guide (B)"),
+  "github": (
+    "在新标签页打开 Code Clash 的 GitHub 仓库", "View Code Clash on GitHub (opens in a new tab)",
+  ),
   "help": ("操作说明", "Controls"),
   "helpHint": ("操作说明与出招表 (H)", "Controls and moves (H)"),
   "audio": ("音乐与音效", "Music & Sound"),

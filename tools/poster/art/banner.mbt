@@ -109,8 +109,7 @@ fn button(key : String, text : String, accent : String, shade : String) -> Unit 
     match key {
       "play" => menu_icon("mode")
       "language" => menu_icon("language")
-      _ =>
-        "M7 0H9V2H10V5H16V7H15V8H13V9H12V12H13V15H11V14H9V13H7V14H5V15H3V12H4V9H3V8H1V7H0V5H6V2H7Z"
+      _ => menu_icon("github")
     },
   )
   c.label(text, 49, 15, 16, accent, align="center")

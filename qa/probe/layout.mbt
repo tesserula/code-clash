@@ -1,6 +1,6 @@
 ///|
 fn select_panel() -> String {
-  for button in all("#select button") {
+  for button in all("#select button, #select a[href]") {
     let box = button.box()
     let label = button.attr("aria-label")
     if box.w() <= 0 ||
@@ -23,6 +23,12 @@ fn select_panel() -> String {
   }
   if query("#picker").box().y() < query("#game").css_number("--ground") {
     return "Fighter picker overlaps the arena"
+  }
+  let github = query("#github").box()
+  for row in ["#picker", "#pages", ".actions"] {
+    if github.overlaps(query(row).box()) {
+      return "GitHub link overlaps " + row
+    }
   }
   ""
 }

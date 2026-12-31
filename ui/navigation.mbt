@@ -112,7 +112,8 @@ fn Menu::selection_key(self : Menu, code : String) -> Bool {
     "KeyV" => self.modes()
     "KeyB" => self.guide()
     "Enter" | "Space" | "NumpadEnter" =>
-      if self.keyboard && active().matches("#select button:focus-visible") {
+      if self.keyboard &&
+        active().matches("#select :is(button, a[href]):focus-visible") {
         active().click()
       } else {
         self.emit("start")

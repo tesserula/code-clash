@@ -4,8 +4,19 @@ async fn desktop(site : Target, browser : @driver.Browser) -> Unit {
   site.open(p)
   assert_eq(p.attr("html", "lang"), "en")
   assert_eq(p.text("title"), "Code Clash")
+  p.visible("#github")
+  assert_eq(
+    p.attr("#github", "href"),
+    "https://github.com/tesserula/code-clash",
+  )
+  assert_eq(p.attr("#github", "target"), "_blank")
+  assert_true(p.attr("#github", "rel").contains("noopener"))
+  assert_true(p.attr("#github", "aria-label").contains("GitHub"))
+  assert_true(p.attr("#github", "title").contains("new tab"))
   p.click("#language")
   assert_eq(p.attr("html", "lang"), "zh-CN")
+  assert_true(p.attr("#github", "aria-label").contains("GitHub 仓库"))
+  assert_true(p.attr("#github", "title").contains("新标签页"))
   site.open(p)
   assert_eq(p.attr("html", "lang"), "zh-CN")
   assert_eq(p.text("#start"), "开始对战")
@@ -52,6 +63,7 @@ async fn desktop(site : Target, browser : @driver.Browser) -> Unit {
   p.click("[data-cmd=apply]")
   assert_eq(p.text("#start"), "Train")
   p.click("#start")
+  p.hidden("#github")
   p.press("Enter")
   p.down("d")
   p.wait(130)
