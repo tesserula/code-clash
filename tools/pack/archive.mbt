@@ -31,6 +31,7 @@ fn release_files() -> Array[String] {
     "index.html", "README.md", "README.zh-CN.md", "moon.mod", ".github/workflows/pages.yml",
     "package.json", "package-lock.json", ".gitignore", ".gitattributes", "src/screen.html",
     "src/style.css", "assets/Fusion-Pixel-LICENSE.txt", "preview/Code-Clash.mp4",
+    "preview/portrait.png", "preview/highlights.webp", "preview/en/highlights.webp",
   ]
   if exists(".prettierrc.json") {
     files.push(".prettierrc.json")
@@ -41,7 +42,11 @@ fn release_files() -> Array[String] {
   for key in sounds {
     files.push("assets/\{key}.mp3")
   }
-  for name in ["title", "duel", "fighters", "roster", "arenas", "skill"] {
+  for
+    name in [
+      "banner", "play", "language", "star", "title", "duel", "fighters", "roster",
+      "arenas", "skill",
+    ] {
     files.push("preview/\{name}.png")
     files.push("preview/en/\{name}.png")
   }

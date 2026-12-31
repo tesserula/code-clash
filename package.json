@@ -30,6 +30,7 @@
     "poster": "npm run studio && npm run moon -- build tools/poster/art --target js --release && npm run moon -- run tools/poster --target js --release",
     "screenshots": "npm run studio && npm run moon -- run tools/record --target js --release -- stills",
     "record": "npm run studio && npm run moon -- run tools/record --target js --release",
+    "highlights": "npm run studio && npm run moon -- run tools/record --target js --release -- highlights",
     "gallery": "npm run studio && npm run moon -- run tools/gallery --target js --release --",
     "atlas": "npm run studio && npm run moon -- run tools/artwork --target js --release -- atlas",
     "proof": "npm run studio && npm run moon -- run tools/artwork --target js --release -- proof",

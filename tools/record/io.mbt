@@ -30,7 +30,7 @@ extern "js" fn file_url(path : String) -> FileUrl = "pathToFileURL"
 extern "js" fn FileUrl::href(self : FileUrl) -> String = "url=>url.href"
 
 ///|
-extern "js" fn decode_audio(data : String) -> Bytes =
+extern "js" fn decode_base64(data : String) -> Bytes =
   #| data => Buffer.from(data, "base64")
 
 ///|

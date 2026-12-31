@@ -149,6 +149,11 @@ async fn main {
   page.ready_fonts()
   freeze_transitions(page).wait()
   assert_true(errors.is_empty(), msg=errors.join("\n"))
+  if args.contains("highlights") {
+    highlights(page, out, tmp)
+    assert_true(errors.is_empty(), msg=errors.join("\n"))
+    return
+  }
   for cue in timeline() {
     send_cue(page, cue.frame, cue.action, cue.a, cue.b, cue.stage).wait()
   }
@@ -163,7 +168,7 @@ async fn main {
       video(page, out, tmp, encoder)
       assert_eq(status.wait(), 0, msg="FFmpeg failed to encode the video")
     }
-    let audio = decode_audio(soundtrack(page).wait())
+    let audio = decode_base64(soundtrack(page).wait())
     assert_eq(
       audio.length(),
       FRAMES / FPS * 48000 * 2 * 4,

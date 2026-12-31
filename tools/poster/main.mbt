@@ -35,11 +35,11 @@ async fn main {
   page.visible("#title canvas")
   page.ready_fonts()
   page.add_module(root + "js/release/build/tools/poster/art/art.js")
-  let fighters = page.canvas_png("#roster-poster")
-  let stages = page.canvas_png("#arenas-poster")
-  assert_true(errors.is_empty(), msg=errors.join("\n"))
   mkdir(out).wait()
-  write(out + "/roster.png", fighters, "base64")
-  write(out + "/arenas.png", stages, "base64")
-  println("Rendered 24 profiles and 5 arenas to " + out)
+  for name in ["banner", "play", "language", "star", "roster", "arenas"] {
+    let png = page.canvas_png("#" + name + "-poster")
+    assert_true(errors.is_empty(), msg=errors.join("\n"))
+    write(out + "/" + name + ".png", png, "base64")
+  }
+  println("Rendered the README banner, 24 profiles and 5 arenas to " + out)
 }

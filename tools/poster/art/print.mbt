@@ -90,6 +90,7 @@ fn Ctx::logo(
 fn main {
   @ui.set_language(language())
   let zh = @ui.language() == "zh"
+  banner(zh)
   roster(zh)
   arenas(zh)
 }
